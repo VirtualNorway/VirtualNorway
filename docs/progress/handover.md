@@ -6,6 +6,8 @@ The owner accepted one repository per municipality on 2026-12-30 ([ADR-0015](../
 
 The demo's map is split into tiles, and more of Oslo is added [by naming new tiles](../../demo/README.md#add-more-of-oslo). `.local/left-out.geojson` in the maintainer's copy of `Oslo` is needed for every build and is not in Git.
 
+Setra borettslag has [simplified facades from a recipe](../research/roa-demo.md#a-simplified-model-from-a-recipe). The owner approved publishing them on 2026-12-30. The architects have not been asked, and parts of numbers 68 and 84 are guessed.
+
 ## Next
 
 1. Owner answers [D1, D2, D4 and D5](../analysis/decisions-and-open-questions.md#decisions-needed).

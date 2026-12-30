@@ -57,6 +57,12 @@ python tools/check_tiles.py ../../Oslo
 
 Add an entry to `changes.json` in the Oslo folder, then rebuild its tile. An entry can replace a wrong outline, clear a plot of trees, and add a building that is newer than the map data. Set `planned` to `true` for a building that does not exist yet: it is drawn in pale blue. Name a public source for every figure, and keep modern buildings as plain volumes.
 
+## Describe a building with a recipe
+
+A recipe gives a building windows, balconies and entrances. It is a file in `recipes/` in the Oslo folder; [`setra-borettslag.json`](https://github.com/VirtualNorway/Oslo/blob/main/recipes/setra-borettslag.json) is the first. Change a number and rebuild the tile. [`recipes.py`](tools/recipes.py) turns the recipe into coloured boxes, and the viewer only draws boxes. The recipe replaces the detected outline that holds the middle of the building.
+
+Before you add a recipe, check the [copyright policy](../docs/legal/copyright.md#6-conservative-policy-proposed-needs-owner-approval). A building whose architect may still have rights needs the owner's review first. This format is an experiment, not the [planned recipe](../docs/specifications/building-package.md).
+
 ## Publish
 
 Changes in `demo/` are published when they reach `main`. Changes to the data are published from the Oslo repository. Neither can write to the other.

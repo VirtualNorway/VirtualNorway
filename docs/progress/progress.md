@@ -16,4 +16,5 @@
 | Tiled map for Oslo | Built and tested 2026-12-30: 43 tiles, 7,414 buildings. [Results](../research/roa-demo.md#tiled-version) |
 | New Røa senter | Plain volume from public planning decisions, and the existing centre in ten parts, published 2026-12-30. [Method](../research/roa-demo.md#a-building-newer-than-the-map-data) |
 | Huseby Park (planned) | Twelve plain volumes from the adopted zoning plan, published 2026-12-30. [Method](../research/roa-demo.md#a-planned-project) |
+| Setra borettslag | Five apartment blocks with simplified facades, published 2026-12-30 after the owner's approval. [Method](../research/roa-demo.md#a-simplified-model-from-a-recipe) |
 | Experiments POC 01–15 | None completed. The Røa demo gives early evidence for 01, 04 and 05 |

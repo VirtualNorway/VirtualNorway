@@ -68,7 +68,16 @@ export class World {
   }
   private *assemble(x: Entry, t: Tile): Generator<void> {
     yield* t.build(this.shadows);
-    for (const b of t.buildings) this.addWall({ p: b.p.map(([a, c]) => [a + x.place.mid[0], c + x.place.mid[1]]), tile: t });
+    const [me, mn] = x.place.mid;
+    for (const b of t.buildings) {
+      this.addWall({ p: b.p.map(([a, c]) => [a + me, c + mn]), tile: t }); if (!b.d) continue;
+      // parts large enough to matter that hang low over the ground, such as a balcony, also stop you
+      const { o, u } = b.d;
+      for (const [, u0, u1, v0, v1, z0, z1] of b.d.b) {
+        const p = [[u0, v0], [u0, v1], [u1, v1], [u1, v0]].map(([a, c]) => [o[0] + a * u[0] + c * u[1], o[1] + a * u[1] - c * u[0]] as EN), [ce, cn] = [(p[0][0] + p[2][0]) / 2, (p[0][1] + p[2][1]) / 2], up = t.ground(ce, cn) - b.g;
+        if (Math.min(u1 - u0, v1 - v0) > 0.5 && Math.max(u1 - u0, v1 - v0) < 20 && z0 < up + 2 && z1 > up + 0.3) this.addWall({ p: p.map(([a, c]) => [a + me, c + mn]), tile: t });
+      }
+    }
     x.tile = t;
   }
   private arrive(x: Entry) { x.state = "here"; x.work = null; this.group.add(x.tile!.group); for (const w of x.waiting.splice(0)) w(true); }

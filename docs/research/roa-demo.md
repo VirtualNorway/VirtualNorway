@@ -91,6 +91,29 @@ Tested 2026-12-30 with Huseby Park, Gamle Hovsetervei 3, about 195 homes beside 
 - **Not shown:** the new park path, the rebuilt Stasjonsveien, and trees that will be felled or planted. The trees on the site are today's. The old villa in the north may be kept under the plan and stays in the demo.
 - **To do:** replace the volumes when a building permit gives the real shape.
 
+## A simplified model from a recipe
+
+Tested 2026-12-30 with Setra borettslag, Hovseterveien 64, 66, 68, 82 and 84: 270 flats in five blocks, [built in 1975](http://www.brlkollektivet.no/wp-content/uploads/2017/03/Behovsanalyse-omr%C3%A5desatsning-Hovseter.pdf), with [new facades from 2019–21](https://setrabrl.no/projects/facade/). The recipe is in the Oslo repository: `recipes/setra-borettslag.json`.
+
+| Part | Source | Certainty |
+|---|---|---|
+| Roof height, length, width, balcony stacks, lift houses | Kartverket DOM1 and DTM1 | **[M]** about 0.5 m sideways |
+| Floor height 2.65 m | The value that gives the same ground floor height, 2.9–3.0 m, in all five blocks | **[A]** |
+| Window and railing sizes | [Setra borettslag](https://setrabrl.no/projects/facade/windows/) | Stated for the common types, others estimated |
+| Number and order of windows, colours, materials | Photos on the cooperative's website, used with the photographer's permission as reference. None is copied into the model | Positions within about 0.5 m **[A]** |
+| East side and north end of number 84 | No photo | Guessed windows, blank end |
+| North half of the east side of number 68 | Partly visible | Assumed to follow the south half |
+
+| Check **[M]** | Result |
+|---|---|
+| Boxes for the five blocks | 4,415, stored as about 44 kB in one tile |
+| Drawing time on the development computer | 16.7 ms a frame, with and without the models |
+| Walking into the walls, 400 tries | 0 got inside |
+
+The old outline had joined number 68 with the shop beside it, so number 68 carried the shop's building number. Both are now separate and have their own numbers.
+
+**Rights.** The photographer's permission covers the photos, not the building design. [One popular article](https://www.erlik.no/pa-hovseter-vant-idealismen-over-bilismen/) says Rinnan og Tveten designed the Hovseter area; it does not name these blocks. Enerhaugen Arkitektkontor worked on [the new facades](https://setrabrl.no/projects/facade/). We read the blocks as ordinary functional buildings: a yellow case in the [copyright policy](../legal/copyright.md#6-conservative-policy-proposed-needs-owner-approval), which allows a simplified model after human review. That policy is itself only Proposed. The owner approved publishing the model on 2026-12-30. The architects have not been asked.
+
 ## What it suggests
 
 - The permissive sources give a recognisable suburb without OpenStreetMap. This supports [ADR-0012](../decisions/ADR-0012-baseline-footprints.md) for detached houses. It says nothing about closed city blocks.

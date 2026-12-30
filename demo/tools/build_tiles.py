@@ -13,6 +13,7 @@ No OpenStreetMap data and no imagery is used.
 import argparse, collections, csv, datetime, gzip, hashlib, json, math, pathlib, re, time, urllib.request
 import concurrent.futures as cf
 import numpy as np, tifffile
+import recipes
 
 REGION = {"id": "oslo", "name": "Oslo", "origin": {"lon": 10.75, "lat": 59.91}}; MUNICIPALITY = "0301"
 Z, N = 15, 2**15
@@ -108,11 +109,11 @@ def cells(p, pad=0):
 def grow(p, d): o = p.mean(0); v = p-o; return o+v*(1+d/np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1))
 def area(p): return np.sum(p[:,0]*np.roll(p[:,1], -1)-np.roll(p[:,0], -1)*p[:,1])/2
 
-def build(cache, x0, y0, rings, border, left_out, changes):
+def build(cache, x0, y0, rings, border, left_out, changes, models):
     # corrections with a public source: replaced outlines, cleared plots and buildings that are newer than the map data
     for o in (o for c in changes for o in c.get("outlines", [])):
         rings = [np.array(o["ring"]) if hit else r for r in rings if not (hit := ring_mask(np.hstack([r, np.roll(r, -1, 0)]), *o["at"]).item()) or o["ring"]]    # no ring: the outline is removed
-    mid, corners = centre(x0, y0); stat = collections.Counter()
+    mid, corners = centre(x0, y0); stat = collections.Counter(); modelled = []
     # linear maps between the tile's own metres and other systems, fitted over the window (errors of a few centimetres)
     g = np.array([(x0+.5+i*.35, y0+.5+j*.35) for i in (-2,-1,0,1,2) for j in (-2,-1,0,1,2)]); la, lo = from_tile(g[:,0], g[:,1])
     X = np.column_stack([np.stack(frame(la, lo), 1)-mid, np.ones(len(g))])
@@ -141,6 +142,11 @@ def build(cache, x0, y0, rings, border, left_out, changes):
     for r in rings:
         q = np.stack(frame(r[:,1], r[:,0]), 1)-mid
         if np.abs(q).max() < HW-12: polys.append((q if area(q) > 0 else q[::-1], r.mean(0)))
+    # buildings with a recipe replace the outline that holds their middle
+    for b in models:
+        c, U, _ = recipes.corners(b); q = np.stack(ap(inv(to32), *np.array(c+[b["origin"]], float).T), 1); q, o = q[:4], q[4]
+        if np.abs(q).max() < HW-12: modelled.append((b, q, o))
+    polys = [r for r in polys if not any(inside(r[0], *q.mean(0)[:, None]).item() for _, q, _ in modelled)]
     up = (H > 2.2).astype(np.float32)
     def shifts(p, cx, cy, r):
         x, y = cells(p, 4); m = inside(p, x+.01, y+.01); ring = inside(grow(p, 3), x+.01, y+.01) & ~m
@@ -214,6 +220,14 @@ def build(cache, x0, y0, rings, border, left_out, changes):
         if (math.floor(u), math.floor(v)) != (x0, y0): continue
         ground = float(T[np.round(p[:,1]).astype(int)+HW, np.round(p[:,0]).astype(int)+HW].min())
         B.append({"g": round(ground, 1), "n": b["n"], "p": np.round(p, 1).tolist(), "h": round(b["top"]-ground, 1), "t": b["note"], **({"s": b["status"]} if "status" in b else {}), **({"f": 1} if b.get("planned") else {})})
+    for b, p, o in modelled:
+        x, y = cells(p); m = inside(grow(p, 2), x+.01, y+.01) & (abs(x) <= HW) & (abs(y) <= HW); mask[y[m]+HW, x[m]+HW] = True
+        u, v = ap(to_uv, *p.mean(0))
+        if not (0 <= u < 1 and 0 <= v < 1): continue
+        m = inside(p, x+.01, y+.01) & (abs(x) <= HW) & (abs(y) <= HW); ground = round(float(T[y[m]+HW, x[m]+HW].min()), 1); d = p[3]-p[0]; d = d/np.hypot(*d)
+        B.append({"g": ground, "n": b["n"], "p": np.round(p, 2).tolist(), "h": round(b["top"]-ground, 2), "t": b["note"], "s": b["status"],
+                  "d": {"o": np.round(o, 2).tolist(), "u": np.round(d, 5).tolist(), "c": list(b["colours"].values()), "b": recipes.expand(b, ground, b["colours"], b["openings"])}})
+        stat["buildings from recipes"] += 1
     stat.update({"buildings": len(B), "pitched roofs": sum("r" in b for b in B), "matched to the register": sum(bool(b["n"]) for b in B)})
     if P:
         px, py = np.array([t[:2] for t in P]).T; lon, lat = ap(to_ll, px, py)
@@ -276,7 +290,7 @@ def main():
     local = a.region/".local"/"left-out.geojson"
     if not local.exists(): raise SystemExit(f"{local} is missing. Ask the region's maintainer for it before building.")
     left_out = np.vstack([np.zeros((0, 4)), *(edges(f["geometry"]) for f in json.loads(local.read_text("utf-8"))["features"])])
-    own = a.region/"changes.json"; changes = json.loads(own.read_text("utf-8"))["changes"] if own.exists() else []
+    own = a.region/"changes.json"; changes = json.loads(own.read_text("utf-8"))["changes"] if own.exists() else []; models = list(recipes.load(a.region/"recipes"))
     border = edges(json.loads(get(f"https://ws.geonorge.no/kommuneinfo/v1/kommuner/{MUNICIPALITY}/omrade?utkoordsys=4258", a.cache/"border.json").read_text("utf-8"))["omrade"])
     def ours(k):
         la, lo = from_tile(*np.meshgrid(k[0]+np.linspace(0, 1, 33), k[1]+np.linspace(0, 1, 33))); return ring_mask(border, lo, la).any()
@@ -295,7 +309,7 @@ def main():
     listed = {t["key"]: t for t in json.loads(world.read_text("utf-8"))["tiles"]} if world.exists() else {}
     total = collections.Counter()
     with cf.ProcessPoolExecutor(8) as ex:
-        jobs = {ex.submit(build, a.cache, x, y, [rings[i] for i in np.nonzero((np.abs(tx-x-.5) < .8) & (np.abs(ty-y-.5) < .8))[0]], border, left_out, changes): (x, y) for x, y in keys}
+        jobs = {ex.submit(build, a.cache, x, y, [rings[i] for i in np.nonzero((np.abs(tx-x-.5) < .8) & (np.abs(ty-y-.5) < .8))[0]], border, left_out, changes, models): (x, y) for x, y in keys}
         for j in cf.as_completed(jobs):
             (x, y), (tile, stat) = jobs[j], j.result(); total.update(stat)
             data = json.dumps(tile, separators=(",", ":")).encode(); name = f"{Z}-{x}-{y}.{hashlib.sha256(data).hexdigest()[:8]}.json"; (out/name).write_bytes(data)

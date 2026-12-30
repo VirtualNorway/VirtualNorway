@@ -10,6 +10,7 @@ const PLACES: { name: string; lat: number; lon: number; heading: number; air?: [
   { name: "Røa", lat: 59.94744, lon: 10.64273, heading: 20 },
   { name: "Røa church", lat: 59.94915, lon: 10.64329, heading: 0 },
   { name: "Hovseter school", lat: 59.94967, lon: 10.65572, heading: 200 },
+  { name: "Setra borettslag", lat: 59.95075, lon: 10.6516, heading: 138, air: [42, -22] },
   { name: "Hovseter T-bane", lat: 59.94634, lon: 10.65502, heading: 330 },
   { name: "Voksen church", lat: 59.957, lon: 10.64936, heading: 0 },
   { name: "Bogstad farm", lat: 59.97159, lon: 10.62745, heading: 0 },
@@ -156,7 +157,7 @@ async function start() {
     const row = (k: string, v: string) => { add("dt", k, dl); add("dd", v, dl); };
     if (b.s) row("Status", b.s);
     row("Height", `about ${(b.r ?? b.h).toFixed(1)} m`); row("Roof", b.r === undefined ? "drawn flat" : "pitched, estimated");
-    row("Building no.", b.f ? "none yet" : b.n ? String(b.n[0]) : "not matched"); row("Quality", b.f ? "Plain volume from the zoning plan" : b.s ? "Plain volume from approved plans" : b.t ? "Plain volume from measured heights" : "Generated volume");
+    row("Building no.", b.f ? "none yet" : b.n ? String(b.n[0]) : "not matched"); row("Quality", b.f ? "Plain volume from the zoning plan" : b.d ? "Simplified model, measured size" : b.s ? "Plain volume from approved plans" : b.t ? "Plain volume from measured heights" : "Generated volume");
     add("p", b.t ?? "Type and number come from Kartverket's register. The outline is detected from images and the height is calculated. Nobody has checked this building yet.");
     const p = add("p", ""), a = add("a", `${region.name}'s buildings on GitHub`, p) as HTMLAnchorElement; if (region.repository.startsWith("https://github.com/")) a.href = region.repository;
   }

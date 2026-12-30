@@ -2,8 +2,12 @@ import * as THREE from "three";
 import type { EN, Frame } from "./frame";
 
 /** p outline (metres from the middle of the tile), g ground height, h wall height, r ridge height (ridge parallel to side 0-1), n building number and type,
-    s status and t note for a building added from another source than the map data, f a planned building that does not exist yet */
-export interface Building { p: EN[]; g: number; h: number; r?: number; n: [number, number] | null; s?: string; t?: string; f?: 1 }
+    s status and t note for a building added from another source than the map data, f a planned building that does not exist yet,
+    d parts of a building made from a recipe */
+export interface Building { p: EN[]; g: number; h: number; r?: number; n: [number, number] | null; s?: string; t?: string; f?: 1; d?: Parts }
+/** Boxes along (u) and across (v) a building from the point o; u is its direction. A box is [colour, u0, u1, v0, v1, z0, z1, times, step, z1 at u1]:
+    z counts from the ground height, `times` repeats it upwards, and a last number makes its top slope. Colours 0 and 1 are the walls and the roof. */
+export interface Parts { o: EN; u: EN; c: string[]; b: number[][] }
 type Road = [kind: number, width: number, line: number[]];
 /** One tile as published by a region. Heights are centimetres, each the change from the one before. */
 export interface TileData { key: string; heights: number[]; cover: string; buildings: Building[]; roads: Road[]; trees: number[] }
@@ -42,9 +46,19 @@ class Tris {
   }
 }
 
+const hex = (c: string) => parseInt(c.slice(1), 16);
+function addParts(t: Tris, { o, u, c, b }: Parts, g: number, id: number) {
+  const at = (x: number, y: number, z: number) => [o[0] + x * u[0] + y * u[1], o[1] + x * u[1] - y * u[0], g + z];
+  for (const [k, u0, u1, v0, v1, z0, z1, times = 1, step = 0, slope = z1] of b) for (let i = 0; i < times; i++) {
+    const d = i * step, color = hex(c[k]), low = [at(u0, v1, z0 + d), at(u1, v1, z0 + d), at(u1, v0, z0 + d), at(u0, v0, z0 + d)], top = [at(u0, v1, z1 + d), at(u1, v1, slope + d), at(u1, v0, slope + d), at(u0, v0, z1 + d)];
+    for (let s = 0; s < 4; s++) { const n = (s + 1) % 4; t.quad(low[s], low[n], top[n], top[s], color, id); }
+    t.quad(top[0], top[1], top[2], top[3], color, id); t.quad(low[3], low[2], low[1], low[0], color, id);
+  }
+}
+
 function addBuilding(t: Tris, b: Building, id: number) {
-  const kind = b.f ? "planned" : category(b.n?.[1] ?? 0), wall = WALL[kind], roof = ROOF[kind];
-  const lo = b.g - 2, hi = b.g + b.h, p = b.p, n = p.length;
+  const kind = b.f ? "planned" : category(b.n?.[1] ?? 0), wall = b.d ? hex(b.d.c[0]) : WALL[kind], roof = b.d ? hex(b.d.c[1]) : ROOF[kind];
+  const lo = b.g - 2, hi = b.g + b.h, p = b.p, n = p.length; if (b.d) addParts(t, b.d, b.g, id);
   for (let i = 0; i < n; i++) {
     const a = p[i], c = p[(i + 1) % n];
     t.quad([a[0], a[1], lo], [c[0], c[1], lo], [c[0], c[1], hi], [a[0], a[1], hi], wall, id);
