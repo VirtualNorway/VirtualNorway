@@ -13,4 +13,5 @@
 | Owner decisions D1–D13 | **Open**, except D3 (Birkelunden) and the repository part of D6 |
 | Letters to Kartverket, OSMF, Snøhetta, Oslo kommune | **Not sent** |
 | Røa demo | **[Live](https://virtualnorway.github.io/VirtualNorway/)** 2026-12-30. [Results](../research/roa-demo.md) |
+| Tiled map for Oslo | Built and tested 2026-12-30: 43 tiles, 7,414 buildings. [Results](../research/roa-demo.md#tiled-version) |
 | Experiments POC 01–15 | None completed. The Røa demo gives early evidence for 01, 04 and 05 |

@@ -1,5 +1,5 @@
 {
   "regions": [
-    { "id": "oslo", "name": "Oslo", "repository": "https://github.com/VirtualNorway/Oslo", "data": "https://virtualnorway.github.io/Oslo/roa/" }
+    { "id": "oslo", "name": "Oslo", "repository": "https://github.com/VirtualNorway/Oslo", "world": "https://virtualnorway.github.io/Oslo/world.json" }
   ]
 }

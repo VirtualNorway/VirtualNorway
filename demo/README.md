@@ -1,15 +1,18 @@
-# Røa demo
+# Oslo demo
 
-Walk and fly through Røa and Hovseter: **[virtualnorway.github.io/VirtualNorway](https://virtualnorway.github.io/VirtualNorway/)**
+Walk and fly through Røa and western Oslo: **[virtualnorway.github.io/VirtualNorway](https://virtualnorway.github.io/VirtualNorway/)**
 
-A quick test with Three.js and open map data. It is **not** the planned viewer: the file format, IDs and quality checks from the [specifications](../docs/specifications/) are not used yet.
+A quick test with Three.js and open map data. It is **not** the planned viewer: the file format, IDs and quality checks from the [specifications](../docs/specifications/) are not used yet. [Results and measurements](../docs/research/roa-demo.md).
 
 | Part | Where |
 |---|---|
-| Page, controls, drawing | `src/` |
-| Which data to load | `public/regions.json` |
-| Data builder | `tools/build_data.py` |
-| Data for Røa | [`site/roa/` in the Oslo repository](https://github.com/VirtualNorway/Oslo) |
+| Page, controls, selection | `src/main.ts` |
+| Which tiles to load, walls | `src/world.ts` |
+| Meshes of one tile | `src/tile.ts` |
+| Projection and tile grid | `src/frame.ts` |
+| Which region to load | `public/regions.json` |
+| Tile builder and checker | `tools/` |
+| Map data | [`site/` in the Oslo repository](https://github.com/VirtualNorway/Oslo) |
 
 ## Run it
 
@@ -20,15 +23,35 @@ npm ci
 npm run dev
 ```
 
-It reads the published data. To test data you have just built, serve the Oslo repository's `site` folder and set `VITE_REGION_DATA` to its `roa/` address.
-
-## Rebuild the data
-
-Needs Python with `numpy` and `tifffile`. The first run downloads about 80 MB to the cache folder.
+It reads the published data. To see data you have just built, clone `Oslo` next to `VirtualNorway` and run these in two terminals:
 
 ```powershell
-python tools/build_data.py C:/temp/roa-cache ../../Oslo/site/roa
+npm run data
 ```
+
+```powershell
+npm run dev:local
+```
+
+## Add more of Oslo
+
+Needs Python 3.11 or newer with `numpy` and `tifffile`. Name the tiles as columns and rows, for example two columns east of today's area:
+
+```powershell
+python tools/build_tiles.py C:/temp/oslo-cache ../../Oslo 17356-17357/9520-9527
+```
+
+Then check the result:
+
+```powershell
+python tools/check_tiles.py ../../Oslo
+```
+
+- Only the named tiles are built. All others stay as they are.
+- Tiles outside Oslo are skipped, and buildings, trees and roads are cut at the border.
+- Today's area is `17350-17355/9520-9527`. Columns grow eastwards, rows **southwards**. The numbers for any place are the standard zoom 15 map tile.
+- The builder needs `.local/left-out.geojson` in the Oslo folder: properties the maintainer leaves out. The file is not in Git. Ask the maintainer.
+- Heights come from Kartverket one file at a time, about 3 seconds a tile.
 
 ## Publish
 

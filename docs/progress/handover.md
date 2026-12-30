@@ -4,6 +4,8 @@ State on 2026-12-30: inception analysis written and pushed; [Røa demo](https://
 
 The owner accepted one repository per municipality on 2026-12-30 ([ADR-0015](../decisions/ADR-0015-repository.md)): shared code here, buildings in [`Oslo`](https://github.com/VirtualNorway/Oslo) and later others. `Oslo` exists and publishes the demo's data. It has no registry or real models yet.
 
+The demo's map is split into tiles, and more of Oslo is added [by naming new tiles](../../demo/README.md#add-more-of-oslo). `.local/left-out.geojson` in the maintainer's copy of `Oslo` is needed for every build and is not in Git.
+
 ## Next
 
 1. Owner answers [D1, D2, D4 and D5](../analysis/decisions-and-open-questions.md#decisions-needed).
@@ -26,6 +28,7 @@ The owner accepted one repository per municipality on 2026-12-30 ([ADR-0015](../
 | `BatchedTilesPlugin` conflicts with building selection | Do not combine |
 | Three.js r188 is newer than some add-ons allow | Check ranges before pinning |
 | Pages addresses distinguish upper and lower case | `/Oslo/`, never `/oslo/` |
+| Kartverket's height service fails with parallel requests | Fetch one file at a time |
 | Building status and type codes | Look them up in Geonorge's code list; do not guess |
 | OpenStreetMap baseline plus individual replacements | Licence risk, [ADR-0012](../decisions/ADR-0012-baseline-footprints.md) |
 

@@ -26,6 +26,10 @@ Fixed Web Mercator zoom 15 squares as keys. Feature IDs in merged meshes. Hide b
 - **Gain:** Close to 3D Tiles 1.1, so migration is a build change.
 - **Trade-off:** Own loader until then.
 
+## Evidence
+
+The [tiled demo](../research/roa-demo.md#tiled-version) uses this grid: 43 tiles load and unload smoothly, and a tile can be added without changing its neighbours. It does not test GLB, feature IDs or hiding buildings.
+
 ## Outstanding
 
 - **Questions:** Exact thresholds.

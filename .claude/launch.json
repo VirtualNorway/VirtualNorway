@@ -1,4 +1,5 @@
 { "version": "0.0.1", "configurations": [
-  { "name": "roa-demo", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "demo", "run", "dev", "--", "--port", "5178", "--strictPort"], "port": 5178 },
-  { "name": "roa-built", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "demo", "run", "preview", "--", "--port", "5179", "--strictPort"], "port": 5179 }
+  {"name": "roa-demo", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "demo", "run", "dev:local", "--", "--port", "5178", "--strictPort"], "port": 5178},
+  {"name": "roa-built", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "demo", "run", "preview", "--", "--port", "5179", "--strictPort"], "port": 5179},
+  {"name": "oslo-data", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "demo", "run", "data"], "port": 5180}
 ] }
