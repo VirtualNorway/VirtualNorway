@@ -1,0 +1,41 @@
+:root { font: 15px/1.45 system-ui, sans-serif; color: #17252b; --card: #fffffff0; --line: #17252b26; --accent: #1f5c6b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #b9d0dc; }
+[hidden] { display: none !important; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+#view:active { cursor: grabbing; }
+#view:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+header { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; display: grid; gap: 8px; justify-items: start; pointer-events: none; }
+header > *, header button { pointer-events: auto; }
+h1 { margin: 0; padding: 7px 12px; font-size: 16px; background: var(--card); border-radius: 8px; }
+h1 span { font-weight: 400; margin-left: 4px; }
+.row, #places { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; min-height: 38px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; cursor: pointer; }
+button:hover { background: #fff; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#mode[aria-pressed="true"], dialog button { background: var(--accent); color: #fff; }
+#panel { position: fixed; top: 12px; right: 12px; width: min(320px, calc(100vw - 24px)); padding: 14px 16px; background: var(--card); border-radius: 10px; box-shadow: 0 4px 20px #0002; }
+#panel h2 { margin: 0 34px 6px 0; font-size: 18px; }
+#panel dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0 0 8px; }
+#panel dt { color: #4d5f66; } #panel dd { margin: 0; }
+#panel p { margin: 6px 0 0; font-size: 13px; color: #3d4e55; }
+#panel .x { position: absolute; top: 8px; right: 8px; min-height: 32px; padding: 2px 10px; }
+#hint { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); margin: 0; padding: 7px 14px; width: max-content; max-width: calc(100vw - 24px); background: var(--card); border-radius: 8px; transition: opacity .6s; }
+#hint.off { opacity: 0; pointer-events: none; }
+footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 4px 10px max(4px, env(safe-area-inset-bottom)); font-size: 11.5px; line-height: 1.35; background: #ffffffd9; }
+a { color: #124a59; }
+dialog { max-width: 560px; max-height: 86vh; border: 0; border-radius: 12px; padding: 20px 24px; }
+dialog::backdrop { background: #0006; }
+dialog h2 { margin-top: 0; } dialog h3 { margin-bottom: 0; } dialog ul { padding-left: 20px; }
+#loading { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; background: #dbe6ea; }
+#loading progress { display: block; margin: 10px auto 0; width: 220px; }
+#loading.error div { max-width: 420px; padding: 20px; }
+#stick, #lift { display: none; }
+@media (pointer: coarse) {
+  #stick { display: block; position: fixed; left: 20px; bottom: 74px; width: 116px; height: 116px; border-radius: 50%; background: #ffffff70; border: 1px solid #fff; touch-action: none; }
+  #stick i { position: absolute; left: 33px; top: 33px; width: 50px; height: 50px; border-radius: 50%; background: #ffffffe0; box-shadow: 0 1px 6px #0003; }
+  #lift { display: grid; gap: 8px; position: fixed; right: 20px; bottom: 80px; } #lift button { width: 52px; height: 52px; touch-action: none; }
+  #hint { bottom: 204px; }
+}
+@media (max-width: 600px) { h1 { font-size: 15px; } #panel { top: auto; bottom: 66px; right: 12px; z-index: 2; } footer { font-size: 10.5px; } }
+@media (prefers-reduced-motion: reduce) { #hint { transition: none; } }

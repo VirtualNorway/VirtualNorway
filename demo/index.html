@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual Norway: Røa demo</title>
+<meta name="description" content="Walk and fly through Røa and Hovseter in Oslo, built from open map data.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23264653' d='M2 28 12 10l5 8 4-6 9 16z'/></svg>">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D view of Røa and Hovseter. Use W A S D to move and drag to look around."></canvas>
+<header>
+  <h1>Virtual Norway <span>Røa demo</span></h1>
+  <div class="row">
+    <button id="mode" type="button" aria-pressed="false">Fly</button>
+    <button id="about-open" type="button">About</button>
+  </div>
+  <nav id="places" aria-label="Go to"></nav>
+</header>
+<aside id="panel" hidden aria-live="polite"></aside>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="lift" hidden><button type="button" data-k="up" aria-label="Up">▲</button><button type="button" data-k="down" aria-label="Down">▼</button></div>
+<p id="hint">Drag to look. <b>W A S D</b> to walk, <b>Shift</b> to run, <b>F</b> to fly. Click a building for details.</p>
+<footer>
+  Terrain, heights and building register © <a href="https://www.kartverket.no/">Kartverket</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted.
+  Outlines: <a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft</a> (<a href="https://virtualnorway.github.io/Oslo/licences/CDLA-Permissive-2.0.txt">CDLA-Permissive-2.0</a>).
+  Roads: Statens vegvesen, NVDB (<a href="https://data.norge.no/nlod/en/2.0">NLOD</a>).
+</footer>
+<dialog id="about">
+  <h2>About this demo</h2>
+  <p>This is a first test of <a href="https://github.com/VirtualNorway/VirtualNorway">Virtual Norway</a>, an open 3D reconstruction of Norway. It shows 2 × 2 km around Røa and Hovseter in Oslo.</p>
+  <p>Everything is generated from open map data. No building has been modelled by hand.</p>
+  <ul>
+    <li><b>Terrain:</b> Kartverket's height model, simplified to a point every 5 metres.</li>
+    <li><b>Buildings:</b> outlines detected by Microsoft from aerial and satellite images. Heights and simple roofs are calculated from Kartverket's surface model. Some buildings are missing, shifted or have the wrong roof.</li>
+    <li><b>Trees:</b> position and height from the surface model. Their shape and colour are generic.</li>
+    <li><b>Roads:</b> centre lines from the national road database. Widths are estimated.</li>
+    <li><b>Colours</b> show the type of building, not its real colour.</li>
+  </ul>
+  <p>The T-bane line, streams, fences and bridges are not included yet. Data retrieved 30 December 2026.</p>
+  <p>Statens vegvesen: contains data under the Norwegian licence for Open Government data (NLOD) distributed by Statens vegvesen.</p>
+  <h3>Controls</h3>
+  <p>Drag to look. W A S D or arrow keys to move, Shift to go faster. F switches between walking and flying; when flying, E goes up and Q down. On a phone, use the round pad to move and drag elsewhere to look.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<div id="loading" role="status"><div><b>Loading Røa…</b><progress id="bar" max="1" value="0"></progress></div></div>
+<noscript>This demo needs JavaScript and WebGL 2. It shows Røa and Hovseter in Oslo in 3D, built from open map data.</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
