@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualnorway.net/schemas/0.1/recipe.schema.json",
+  "title": "Perimeter-block building recipe",
+  "description": "Draft for POC 12. Covers one building type only; extend only after it has produced real buildings.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "type",
+    "footprint",
+    "floors",
+    "roof",
+    "facades"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1"
+    },
+    "type": {
+      "const": "murgard"
+    },
+    "footprint": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -200,
+          "maximum": 200
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 3,
+      "maxItems": 200,
+      "description": "Model-local metres, counter-clockwise, not closed. Never from OSM"
+    },
+    "floors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "height"
+        ],
+        "properties": {
+          "height": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 8
+          },
+          "use": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "shop",
+              "basement",
+              "attic"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "roof": {
+      "type": "object",
+      "required": [
+        "shape",
+        "height"
+      ],
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "gable",
+            "asymmetric",
+            "hip",
+            "mansard",
+            "shed"
+          ]
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "material": {
+          "type": "string"
+        },
+        "pitchDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 75
+        }
+      },
+      "additionalProperties": false
+    },
+    "facades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "edge",
+          "kind"
+        ],
+        "properties": {
+          "edge": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "street",
+              "courtyard",
+              "party-wall"
+            ]
+          },
+          "material": {
+            "type": "string"
+          },
+          "bays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "window": {
+            "type": "string"
+          },
+          "door": {
+            "type": "string"
+          },
+          "doorBays": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "cornice": {
+            "type": "string"
+          },
+          "rustication": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "seed": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "0.1",
+  "id": "vnb-7k3m9q2xwd",
+  "observations": [
+    {
+      "part": "volume",
+      "statement": "Eaves about 14.9 m above street",
+      "value": 14.9,
+      "unit": "m",
+      "uncertainty": "±0.5 m",
+      "evidence": "measured",
+      "sources": [
+        "dom1"
+      ]
+    },
+    {
+      "part": "mainFacade",
+      "statement": "Eight window bays, four floors",
+      "evidence": "photo-inferred",
+      "sources": [
+        "photos"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "part": "otherFacades",
+      "question": "Rear facade not visible from public ground",
+      "fallback": "Plain wall with regular windows, marked ai-assumed"
+    }
+  ],
+  "conflicts": [],
+  "rightsAssessment": {
+    "proposedStatus": "expired",
+    "reasons": [
+      "Fictional architect died 1931"
+    ]
+  },
+  "sources": [
+    {
+      "id": "dom1",
+      "title": "National surface model DOM1",
+      "provider": "Kartverket",
+      "url": "https://hoydedata.no/",
+      "license": "CC-BY-4.0",
+      "attribution": "© Kartverket",
+      "retrieved": "2026-12-30",
+      "usedFor": [
+        "height",
+        "geometry"
+      ],
+      "modified": true
+    },
+    {
+      "id": "photos",
+      "title": "Own street photographs, faces and plates removed",
+      "url": "https://example.org/photos/1",
+      "license": "own-work",
+      "retrieved": "2026-12-30",
+      "usedFor": [
+        "reference"
+      ]
+    },
+    {
+      "id": "book",
+      "title": "Fictional local history book, p. 12",
+      "url": "https://example.org/book",
+      "license": "link-only",
+      "retrieved": "2026-12-30",
+      "usedFor": [
+        "facts"
+      ]
+    }
+  ],
+  "approval": {
+    "by": "example-user",
+    "on": "2026-12-30"
+  }
+}

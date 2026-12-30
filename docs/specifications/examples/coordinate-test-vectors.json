@@ -1,0 +1,179 @@
+{
+  "note": "Synthetic points, not real buildings. Tolerance 1 mm.",
+  "regionOrigin": {
+    "lon": 10.75,
+    "lat": 59.91,
+    "ellipsoidalHeight": 0.0
+  },
+  "heightTransformation": "EPSG:5942 to EPSG:4937 as returned by Kartverket on 2026-12-30",
+  "vectors": [
+    {
+      "name": "near region origin",
+      "input": {
+        "lon": 10.75,
+        "lat": 59.91,
+        "heightNN2000": 5.0,
+        "headingDeg": 0.0,
+        "modelPoint": [
+          10.0,
+          20.0,
+          5.0
+        ]
+      },
+      "expected": {
+        "utm32": [
+          597868.3811,
+          6642681.51
+        ],
+        "geoidHeight": 39.1041,
+        "tile": "15/17362/9532",
+        "regionEnu": [
+          10.0,
+          20.0,
+          49.1041
+        ],
+        "gltf": [
+          10.0,
+          49.1041,
+          -20.0
+        ],
+        "unityImported": [
+          -10.0,
+          49.1041,
+          -20.0
+        ],
+        "unityAfterRootRotation": [
+          10.0,
+          49.1041,
+          20.0
+        ]
+      }
+    },
+    {
+      "name": "east-facing",
+      "input": {
+        "lon": 10.7528,
+        "lat": 59.9075,
+        "heightNN2000": 2.0,
+        "headingDeg": 90.0,
+        "modelPoint": [
+          10.0,
+          20.0,
+          5.0
+        ]
+      },
+      "expected": {
+        "utm32": [
+          598032.3162,
+          6642407.3015
+        ],
+        "geoidHeight": 39.0971,
+        "tile": "15/17362/9532",
+        "regionEnu": [
+          176.6775,
+          -288.5247,
+          46.0881
+        ],
+        "gltf": [
+          176.6775,
+          46.0881,
+          288.5247
+        ],
+        "unityImported": [
+          -176.6775,
+          46.0881,
+          288.5247
+        ],
+        "unityAfterRootRotation": [
+          176.6775,
+          46.0881,
+          -288.5247
+        ]
+      }
+    },
+    {
+      "name": "rotated, higher ground",
+      "input": {
+        "lon": 10.759,
+        "lat": 59.923,
+        "heightNN2000": 20.0,
+        "headingDeg": 28.4,
+        "modelPoint": [
+          10.0,
+          20.0,
+          5.0
+        ]
+      },
+      "expected": {
+        "utm32": [
+          598333.1631,
+          6644142.2705
+        ],
+        "geoidHeight": 39.0986,
+        "tile": "15/17363/9529",
+        "regionEnu": [
+          521.6788,
+          1461.2292,
+          63.9101
+        ],
+        "gltf": [
+          521.6788,
+          63.9101,
+          -1461.2292
+        ],
+        "unityImported": [
+          -521.6788,
+          63.9101,
+          -1461.2292
+        ],
+        "unityAfterRootRotation": [
+          521.6788,
+          63.9101,
+          1461.2292
+        ]
+      }
+    },
+    {
+      "name": "15 km away, curvature visible",
+      "input": {
+        "lon": 10.5,
+        "lat": 59.964,
+        "heightNN2000": 300.0,
+        "headingDeg": 200.0,
+        "modelPoint": [
+          10.0,
+          20.0,
+          5.0
+        ]
+      },
+      "expected": {
+        "utm32": [
+          583752.6348,
+          6648351.1406
+        ],
+        "geoidHeight": 39.8048,
+        "tile": "15/17339/9522",
+        "regionEnu": [
+          -13982.1576,
+          6027.5803,
+          326.6726
+        ],
+        "gltf": [
+          -13982.1576,
+          326.6726,
+          -6027.5803
+        ],
+        "unityImported": [
+          13982.1576,
+          326.6726,
+          -6027.5803
+        ],
+        "unityAfterRootRotation": [
+          -13982.1576,
+          326.6726,
+          6027.5803
+        ]
+      }
+    }
+  ]
+}

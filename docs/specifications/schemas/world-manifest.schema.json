@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualnorway.net/schemas/0.1/world-manifest.schema.json",
+  "title": "World manifest",
+  "description": "Proposed. The only file with a fixed name. Everything else is content-addressed.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "release",
+    "sourceCommit",
+    "assetBase",
+    "region",
+    "attribution",
+    "tiles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1"
+    },
+    "release": {
+      "type": "string"
+    },
+    "sourceCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "assetBase": {
+      "type": "string"
+    },
+    "region": {
+      "type": "object",
+      "required": [
+        "id",
+        "origin"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "object",
+          "required": [
+            "lon",
+            "lat",
+            "ellipsoidalHeight"
+          ],
+          "properties": {
+            "lon": {
+              "type": "number"
+            },
+            "lat": {
+              "type": "number"
+            },
+            "ellipsoidalHeight": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "attribution": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "url"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "tiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "index"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^15/\\d+/\\d+$"
+          },
+          "index": {
+            "type": "object",
+            "required": [
+              "url",
+              "bytes",
+              "sha256"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._/-]+$",
+                "description": "Relative to assetBase"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "search": {
+      "type": "object",
+      "required": [
+        "url",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._/-]+$",
+          "description": "Relative to assetBase"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

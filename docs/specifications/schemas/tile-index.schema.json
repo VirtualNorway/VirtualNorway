@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualnorway.net/schemas/0.1/tile-index.schema.json",
+  "title": "Tile index",
+  "description": "Proposed. Contents of one zoom 15 tile.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "key",
+    "matrix",
+    "heightRange",
+    "terrain",
+    "baseline",
+    "buildings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^15/\\d+/\\d+$"
+    },
+    "matrix": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 16,
+      "maxItems": 16,
+      "description": "Column-major, glTF axes, region frame"
+    },
+    "heightRange": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "terrain": {
+      "type": "object",
+      "required": [
+        "url",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._/-]+$",
+          "description": "Relative to assetBase"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "baseline": {
+      "type": "object",
+      "required": [
+        "url",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._/-]+$",
+          "description": "Relative to assetBase"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^vnb-[0-9a-hjkmnp-tv-z]{10}$"
+          },
+          "description": "Array position equals _FEATURE_ID_0 in the GLB"
+        },
+        "license": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "matrix",
+          "levels",
+          "completeness"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^vnb-[0-9a-hjkmnp-tv-z]{10}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "matrix": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 16,
+            "maxItems": 16,
+            "description": "Column-major, glTF axes, region frame"
+          },
+          "levels": {
+            "type": "object",
+            "required": [
+              "near",
+              "mid"
+            ],
+            "properties": {
+              "near": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._/-]+$",
+                    "description": "Relative to assetBase"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "triangles": {
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "mid": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "bytes",
+                  "sha256"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._/-]+$",
+                    "description": "Relative to assetBase"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "triangles": {
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "hides": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^vnb-[0-9a-hjkmnp-tv-z]{10}$"
+            }
+          },
+          "completeness": {
+            "type": "string",
+            "enum": [
+              "Q2",
+              "Q3",
+              "Q4",
+              "Q5"
+            ]
+          },
+          "credit": {
+            "type": "string"
+          },
+          "record": {
+            "type": "object",
+            "required": [
+              "url",
+              "bytes",
+              "sha256"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._/-]+$",
+                "description": "Relative to assetBase"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "vegetation": {
+      "type": "object",
+      "required": [
+        "url",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._/-]+$",
+          "description": "Relative to assetBase"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

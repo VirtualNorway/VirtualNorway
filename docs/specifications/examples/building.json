@@ -1,0 +1,146 @@
+{
+  "$schema": "../schemas/building.schema.json",
+  "schemaVersion": "0.1",
+  "id": "vnb-7k3m9q2xwd",
+  "status": "existing",
+  "names": [
+    {
+      "value": "Example House (fictional)",
+      "lang": "en",
+      "kind": "official"
+    }
+  ],
+  "addresses": [
+    "Eksempelgata 1"
+  ],
+  "placement": {
+    "lon": 10.7528,
+    "lat": 59.9075,
+    "horizontalCrs": "EPSG:4258",
+    "height": 2.0,
+    "verticalCrs": "EPSG:5941",
+    "headingDeg": 90.0
+  },
+  "lifespan": {
+    "from": "1895~",
+    "to": null
+  },
+  "facts": [
+    {
+      "property": "heightTop",
+      "value": 18.4,
+      "unit": "m",
+      "evidence": "measured",
+      "sources": [
+        "dom1"
+      ]
+    },
+    {
+      "property": "floors",
+      "value": 4,
+      "unit": "floors",
+      "evidence": "photo-inferred",
+      "sources": [
+        "photos"
+      ]
+    },
+    {
+      "property": "constructionYear",
+      "value": "1895~",
+      "evidence": "verified",
+      "sources": [
+        "book"
+      ]
+    },
+    {
+      "property": "material",
+      "value": "Rendered brick",
+      "evidence": "ai-assumed",
+      "note": "Not confirmed on site"
+    }
+  ],
+  "rights": {
+    "status": "expired",
+    "architects": [
+      {
+        "name": "Fictional Architect",
+        "died": 1931,
+        "source": "book"
+      }
+    ],
+    "integratedArtworks": [],
+    "laterAlterations": [],
+    "reviewedBy": "example-reviewer",
+    "reviewedOn": "2026-12-30"
+  },
+  "model": {
+    "authority": "blend",
+    "blend": "model.blend",
+    "blenderVersion": "5.2.6",
+    "license": "CC-BY-4.0",
+    "authorship": "ai-assisted",
+    "aiTools": [
+      {
+        "name": "Example agent",
+        "version": "1.0"
+      }
+    ],
+    "creators": [
+      {
+        "name": "Contributor A",
+        "role": "modeller",
+        "github": "example-user"
+      }
+    ],
+    "quality": {
+      "completeness": "Q3",
+      "reviewedBy": "example-reviewer",
+      "reviewedOn": "2026-12-30"
+    },
+    "partEvidence": {
+      "volume": "measured",
+      "roof": "measured",
+      "mainFacade": "photo-inferred",
+      "otherFacades": "ai-assumed",
+      "materials": "photo-inferred",
+      "ornament": "not-modelled"
+    }
+  },
+  "sources": [
+    {
+      "id": "dom1",
+      "title": "National surface model DOM1",
+      "provider": "Kartverket",
+      "url": "https://hoydedata.no/",
+      "license": "CC-BY-4.0",
+      "attribution": "© Kartverket",
+      "retrieved": "2026-12-30",
+      "usedFor": [
+        "height",
+        "geometry"
+      ],
+      "modified": true
+    },
+    {
+      "id": "photos",
+      "title": "Own street photographs, faces and plates removed",
+      "url": "https://example.org/photos/1",
+      "license": "own-work",
+      "retrieved": "2026-12-30",
+      "usedFor": [
+        "reference"
+      ]
+    },
+    {
+      "id": "book",
+      "title": "Fictional local history book, p. 12",
+      "url": "https://example.org/book",
+      "license": "link-only",
+      "retrieved": "2026-12-30",
+      "usedFor": [
+        "facts"
+      ]
+    }
+  ],
+  "relations": []
+}

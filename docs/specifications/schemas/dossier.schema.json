@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualnorway.net/schemas/0.1/dossier.schema.json",
+  "title": "Building dossier",
+  "description": "Proposed. Output of the research stage and input to modelling. Lets a person check the evidence before any geometry exists.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "observations",
+    "unknowns",
+    "sources",
+    "rightsAssessment"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^vnb-[0-9a-hjkmnp-tv-z]{10}$"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "part",
+          "statement",
+          "evidence",
+          "sources"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "enum": [
+              "volume",
+              "roof",
+              "mainFacade",
+              "otherFacades",
+              "materials",
+              "ornament",
+              "history"
+            ]
+          },
+          "statement": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "uncertainty": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string",
+            "enum": [
+              "measured",
+              "authoritative",
+              "verified",
+              "photo-inferred",
+              "ai-assumed",
+              "manual-approximation",
+              "artistic",
+              "historical-reconstruction"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "part",
+          "question",
+          "fallback"
+        ],
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "fallback": {
+            "type": "string",
+            "description": "What will be modelled instead"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rightsAssessment": {
+      "type": "object",
+      "required": [
+        "proposedStatus",
+        "reasons"
+      ],
+      "properties": {
+        "proposedStatus": {
+          "type": "string",
+          "enum": [
+            "expired",
+            "ordinary-reviewed",
+            "massing-only",
+            "under-review",
+            "blocked"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "license",
+          "retrieved",
+          "usedFor"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "string",
+            "enum": [
+              "CC0-1.0",
+              "CC-BY-4.0",
+              "CC-BY-3.0",
+              "NLOD-2.0",
+              "CDLA-Permissive-2.0",
+              "public-domain",
+              "own-work",
+              "link-only"
+            ],
+            "description": "link-only: consulted as reference, nothing copied"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "usedFor": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "geometry",
+                "placement",
+                "height",
+                "facts",
+                "reference",
+                "texture"
+              ]
+            },
+            "minItems": 1
+          },
+          "modified": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "license": {
+                  "const": "link-only"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "usedFor": {
+                  "items": {
+                    "enum": [
+                      "facts",
+                      "reference"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "by",
+        "on"
+      ],
+      "properties": {
+        "by": {
+          "type": "string"
+        },
+        "on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

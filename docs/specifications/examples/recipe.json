@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "0.1",
+  "type": "murgard",
+  "footprint": [
+    [
+      -12,
+      -6
+    ],
+    [
+      12,
+      -6
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      -12,
+      6
+    ]
+  ],
+  "floors": [
+    {
+      "height": 3.8,
+      "use": "shop"
+    },
+    {
+      "height": 3.4
+    },
+    {
+      "height": 3.4
+    },
+    {
+      "height": 3.3
+    }
+  ],
+  "roof": {
+    "shape": "gable",
+    "height": 3.5,
+    "material": "slate-dark"
+  },
+  "facades": [
+    {
+      "edge": 0,
+      "kind": "street",
+      "material": "render-ochre",
+      "bays": 8,
+      "window": "window-1890-double",
+      "door": "door-1890-portal",
+      "doorBays": [
+        4
+      ],
+      "cornice": "cornice-1890-simple",
+      "rustication": [
+        0
+      ]
+    },
+    {
+      "edge": 1,
+      "kind": "party-wall"
+    },
+    {
+      "edge": 2,
+      "kind": "courtyard",
+      "material": "render-grey",
+      "bays": 8,
+      "window": "window-1890-double"
+    },
+    {
+      "edge": 3,
+      "kind": "party-wall"
+    }
+  ],
+  "seed": 1
+}

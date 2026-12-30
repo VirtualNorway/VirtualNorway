@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "0.1",
+  "release": "2027-01-15.1",
+  "sourceCommit": "0000000000000000000000000000000000000000",
+  "assetBase": "assets/",
+  "region": {
+    "id": "oslo",
+    "origin": {
+      "lon": 10.75,
+      "lat": 59.91,
+      "ellipsoidalHeight": 0
+    }
+  },
+  "attribution": [
+    {
+      "text": "© Virtual Norway contributors, CC BY 4.0",
+      "url": "https://virtualnorway.net/credits/"
+    },
+    {
+      "text": "Terrain and heights © Kartverket, CC BY 4.0",
+      "url": "https://www.kartverket.no/",
+      "layers": [
+        "terrain",
+        "baseline"
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "key": "15/17363/9529",
+      "index": {
+        "url": "tiles/15-17363-9529.0a1b2c3d.json",
+        "bytes": 4210,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    }
+  ]
+}
