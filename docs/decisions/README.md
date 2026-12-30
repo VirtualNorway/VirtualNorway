@@ -1,6 +1,6 @@
 # Architecture decision records
 
-**Accepted:** [ADR-0015](ADR-0015-repository.md). All other records are **Proposed**. Only the project owner can accept a decision.
+**Accepted:** [ADR-0015](ADR-0015-repository.md) and [ADR-0027](ADR-0027-pilot.md). All other records are **Proposed**. Only the project owner can accept a decision.
 
 | Status | Meaning |
 |---|---|
@@ -39,7 +39,7 @@
 | [0024](ADR-0024-quality.md) | Separate completeness, accuracy, evidence, review and runtime level | Proposed | POC 05, 06, 10 |
 | [0025](ADR-0025-terrain.md) | Error-simplified mesh tiles from DTM1 | Proposed | POC 04 |
 | [0026](ADR-0026-future-infrastructure.md) | Object storage first, API second, database last | Proposed | Test second origin in POC 03 |
-| [0027](ADR-0027-pilot.md) | Birkelunden as first area | Proposed | POC 01, 05 |
+| [0027](ADR-0027-pilot.md) | Birkelunden as first area for detailed buildings | **Accepted** | POC 01, 05 |
 | [0028](ADR-0028-licensing.md) | Apache-2.0 code, CC BY 4.0 content, GPL for Blender code, DCO | Proposed | Lawyer review before public launch. No licence files until the owner approves |
 | [0029](ADR-0029-unity.md) | Unity as consumer without its own export | Proposed | POC 08 |
 

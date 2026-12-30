@@ -1,10 +1,10 @@
 # Oslo pilot
 
-Status: **Proposed**, needs owner approval ([ADR-0027](../decisions/ADR-0027-pilot.md)).
+Status: **area accepted** by the owner 2026-12-30 ([ADR-0027](../decisions/ADR-0027-pilot.md)). Content, targets and order of work below are still a proposal.
 
-> **2026-12-30:** the owner started with a test at Røa, now [published](https://virtualnorway.github.io/VirtualNorway/) ([results](../research/roa-demo.md)). This plan concerns the area for detailed buildings and is unchanged until the owner decides whether that is also Røa.
+> **2026-12-30:** the owner started with a test at Røa, now [published](https://virtualnorway.github.io/VirtualNorway/) ([results](../research/roa-demo.md)). Røa stays as the map-data demo. This plan is for the first detailed buildings.
 
-## Recommendation: Birkelunden, Grünerløkka
+## Area: Birkelunden, Grünerløkka
 
 A park with a church, a school and closed blocks of 1890s apartment buildings. In 2006 it became the first urban cultural environment protected as a whole in Norway: [15 blocks, 139 apartment buildings, Paulus Church, Grünerløkka school and the park](https://snl.no/Birkelunden).
 

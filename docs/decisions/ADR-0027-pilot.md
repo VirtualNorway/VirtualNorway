@@ -1,8 +1,8 @@
-# ADR-0027: Birkelunden as first area
+# ADR-0027: Birkelunden as first area for detailed buildings
 
-**Status:** Proposed, 2026-12-30. Awaiting project owner.
+**Status:** Accepted, 2026-12-30, by the project owner.
 
-> **Note 2026-12-30:** the owner chose Røa as the starting point for the first Oslo test, and the [Røa demo](../research/roa-demo.md) is published. Whether Røa also replaces Birkelunden as the area for detailed buildings has not been decided.
+**History:** The owner first chose Røa for a quick test, published as the [Røa demo](../research/roa-demo.md). Asked whether Røa should replace Birkelunden, the owner kept Birkelunden. Røa stays as the map-data demo.
 
 ## Context
 
@@ -20,7 +20,7 @@ The first area must be lawful, repeatable and attractive.
 | Sofienberg | Most uniform | No strong landmark |
 | Røa and Hovseter | Owner knows the area; demo data exists; detached houses suit the open outlines | Rights not researched; later 20th-century architects may still be protected; less reuse of 1890s recipes |
 
-## Proposed decision
+## Decision
 
 Two tiles around Birkelunden. Apartment building first, Paulus Church second. Ask Snøhetta for permission in parallel.
 

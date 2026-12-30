@@ -1,6 +1,6 @@
 # Executive summary
 
-2026-12-30. Technical decisions are **proposals** awaiting the project owner, except the repository structure, which is [accepted](../decisions/ADR-0015-repository.md). Reasons and sources are in the linked documents.
+2026-12-30. Technical decisions are **proposals** awaiting the project owner, except the [repository structure](../decisions/ADR-0015-repository.md) and the [pilot area](../decisions/ADR-0027-pilot.md), which are accepted. Reasons and sources are in the linked documents.
 
 **Virtual Norway is feasible as an open archive of buildings, improved one at a time, with a browser world as its showcase.** It is not unique as "3D Oslo in a browser": that [exists already](../research/existing-solutions.md). The part nobody offers is a permanent, attributed, editable record per building. Build that, and keep everything else small.
 
@@ -30,9 +30,9 @@ Three findings change the original idea:
 | 14 | Biggest technical risks? | Footprints in closed blocks, unsafe `.blend` files, phone memory, history growth |
 | 15 | Operating costs? | **NOK 0 a month** through all of Oslo in our model, plus about NOK 240 a year for the domain. Legal advice comes extra. [Costs](../operations/capacity-and-cost.md) |
 | 16 | When more hosting? | At 800 MB, 70 GB a month, or a popular launch. One setting moves the assets. [Migration](../architecture/infrastructure.md) |
-| 17 | Owner decisions? | Thirteen, five of them urgent. [List](decisions-and-open-questions.md) |
+| 17 | Owner decisions? | Thirteen; four urgent ones are still open (D1, D2, D4, D5). [List](decisions-and-open-questions.md) |
 | 18 | What needs testing? | Footprints, roofs, export across systems, Unity directions, AI time savings, phones, whether strangers contribute |
-| 19 | Where first? | The first test is at **Røa**, chosen by the owner and [published](../research/roa-demo.md). For detailed buildings we recommend **Birkelunden, Grünerløkka**; not decided. [Pilot](../roadmap/oslo-pilot.md) |
+| 19 | Where first? | Detailed buildings: **Birkelunden, Grünerløkka** (accepted). A map-data demo of **Røa** is already [published](../research/roa-demo.md). [Pilot](../roadmap/oslo-pilot.md) |
 | 20 | First ten tasks? | [Backlog](../roadmap/backlog.md#first-ten-engineering-tasks); six need neither Oslo data nor legal answers |
 
 ## The design in five sentences

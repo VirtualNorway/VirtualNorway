@@ -1,12 +1,12 @@
 # Handover
 
-State on 2026-12-30: inception analysis written and pushed; [Røa demo](https://virtualnorway.github.io/VirtualNorway/) live as an experiment ([results](../research/roa-demo.md), [code](../../demo/README.md)); no production code, no project licence, domain not connected. ADR-0015 is Accepted; all other decisions are Proposed.
+State on 2026-12-30: inception analysis written and pushed; [Røa demo](https://virtualnorway.github.io/VirtualNorway/) live as an experiment ([results](../research/roa-demo.md), [code](../../demo/README.md)); no production code, no project licence, domain not connected. ADR-0015 and ADR-0027 are Accepted; all other decisions are Proposed.
 
 The owner accepted one repository per municipality on 2026-12-30 ([ADR-0015](../decisions/ADR-0015-repository.md)): shared code here, buildings in [`Oslo`](https://github.com/VirtualNorway/Oslo) and later others. `Oslo` exists and publishes the demo's data. It has no registry or real models yet.
 
 ## Next
 
-1. Owner answers [D1–D5](../analysis/decisions-and-open-questions.md#decisions-needed).
+1. Owner answers [D1, D2, D4 and D5](../analysis/decisions-and-open-questions.md#decisions-needed).
 2. Record each answer in its decision record: status, name, date.
 3. Add licence files only after D2.
 4. Start with [tasks 1–6](../roadmap/backlog.md#first-ten-engineering-tasks); they depend on no outside answer.

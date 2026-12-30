@@ -2,13 +2,13 @@
 
 ## Decisions needed
 
-The first five block work or publication. The rest can follow the proposal by default.
+The first five block work or publication; D3 is answered. The rest can follow the proposal by default.
 
 | # | Decision | Proposal | Blocks | Reference |
 |---|---|---|---|---|
 | D1 | Building layer without OpenStreetMap, even if first quality is lower | Yes | Baseline | [ADR-0012](../decisions/ADR-0012-baseline-footprints.md) |
 | D2 | Licences: Apache-2.0, CC BY 4.0, GPL for Blender code, MIT for Unity, CC0 facts; DCO | Yes, content after legal check | Outside contributions | [ADR-0028](../decisions/ADR-0028-licensing.md) |
-| D3 | Area for detailed buildings: Birkelunden, or Røa where the owner started the first test on 2026-12-30 | **Open.** Research recommended Birkelunden; rights at Røa are not researched | Photography, data | [ADR-0027](../decisions/ADR-0027-pilot.md) |
+| D3 | Area for the first detailed buildings | **Accepted 2026-12-30: Birkelunden.** Røa stays as the map-data demo | Photography, data | [ADR-0027](../decisions/ADR-0027-pilot.md) |
 | D4 | Modern protected buildings only as plain volumes until cleared | Yes | Any modern landmark | [Copyright](../legal/copyright.md) |
 | D5 | Budget for a Norwegian IP lawyer before public launch | Yes; ask for a quote | Launch | [Questions](../legal/copyright.md#8-questions-for-a-norwegian-ip-lawyer) |
 | D6 | One code repository plus one per municipality, starting with `Oslo`; no Git LFS; generated GLB not in Git | **Repositories: accepted 2026-12-30.** Still open: no Git LFS, GLB not in Git (Yes) | Repository setup | [ADR-0015](../decisions/ADR-0015-repository.md), [ADR-0009](../decisions/ADR-0009-binary-storage.md) |
