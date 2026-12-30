@@ -55,7 +55,7 @@ python tools/check_tiles.py ../../Oslo
 
 ## Correct a building
 
-Add an entry to `changes.json` in the Oslo folder, then rebuild its tile. An entry can replace a wrong outline, clear a plot of trees, and add a building that is newer than the map data. Name a public source for every figure, and keep modern buildings as plain volumes.
+Add an entry to `changes.json` in the Oslo folder, then rebuild its tile. An entry can replace a wrong outline, clear a plot of trees, and add a building that is newer than the map data. Set `planned` to `true` for a building that does not exist yet: it is drawn in pale blue. Name a public source for every figure, and keep modern buildings as plain volumes.
 
 ## Publish
 

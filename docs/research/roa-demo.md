@@ -69,8 +69,27 @@ Tested 2026-12-30 with the new Røa senter, which is being built on the corner o
 - **Only a plain volume.** The design is recent and protected, so facades, materials and signs are left out ([copyright](../legal/copyright.md)). The drawings were used to check measurements, not copied, and are not stored here.
 - **The existing centre in parts [M]:** the detected outline had joined three buildings and the petrol station into one lump with one roof height. It is now ten parts: outlines from Kartverket's property boundaries, which follow the walls here, and roof heights from the 1 m surface model. This took manual reading and does not scale to all of Oslo as it is.
 - **Not shown:** the planned homes on top of the existing centre, and technical installations on the roof.
-- **Unverified:** the municipality's case and map services state no licence for reuse. We use single figures from public decisions, not its map data. This belongs on the lawyer's list.
+- **Unverified:** the municipality's case and map services state no licence for reuse. For Røa senter we use single figures from public decisions. For Huseby Park we use lines from an adopted plan, see [below](#a-planned-project). This belongs on the lawyer's list.
 - **To do:** replace the volume when new height data covers the finished building.
+
+## A planned project
+
+Tested 2026-12-30 with Huseby Park, Gamle Hovsetervei 3, about 195 homes beside Hovseter T-bane. It is not built. The old boarding school on the site is to be demolished and is not shown.
+
+| Fact | Value | Source |
+|---|---|---|
+| Zoning adopted | 18 November 2026, case 341/26 | Oslo bystyre, minutes on [eInnsyn](https://einnsyn.no/) |
+| Building limits and height limits | Zoning map PBE-2025/06867-1, revised 11 June 2026 | Byrådssak 182/2026, attachment 8 |
+| Highest permitted level | 148.5 to 157.1 m (NN2000) | Same map |
+| Top metre only for technical installations, parapets and railings | Section 2.2 | Same case, zoning regulations |
+| Sales, building start, handover | First quarter 2027, third quarter 2027, first quarter 2029 | [Developer's advertisement](https://www.finn.no/realestate/planned/ad.html?finnkode=393012968), changed 5 October 2026 |
+
+- **Result [M]:** six buildings as twelve plain volumes, main roofs and lower edges apart. All 133 corners of the property boundaries on the zoning map match Kartverket's within 2.1 cm.
+- **It shows the limit, not the design.** The volumes fill the building limits, so the finished buildings may be smaller. Roofs are drawn 1 m below the height limit.
+- **Marked as planned:** pale blue, with the status in the information panel.
+- **Copyright:** public decisions, and proposals published by public authorities, are without protection under [section 14 of the Copyright Act](https://lovdata.no/dokument/NL/lov/2018-06-15-40/). We read the adopted zoning map as such a decision **[A]**. The architect's illustrations are not covered by this and were not used.
+- **Not shown:** the new park path, the rebuilt Stasjonsveien, and trees that will be felled or planted. The trees on the site are today's. The old villa in the north may be kept under the plan and stays in the demo.
+- **To do:** replace the volumes when a building permit gives the real shape.
 
 ## What it suggests
 

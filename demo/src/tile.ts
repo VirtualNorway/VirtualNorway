@@ -2,14 +2,14 @@ import * as THREE from "three";
 import type { EN, Frame } from "./frame";
 
 /** p outline (metres from the middle of the tile), g ground height, h wall height, r ridge height (ridge parallel to side 0-1), n building number and type,
-    s status and t note for a building added from another source than the map data */
-export interface Building { p: EN[]; g: number; h: number; r?: number; n: [number, number] | null; s?: string; t?: string }
+    s status and t note for a building added from another source than the map data, f a planned building that does not exist yet */
+export interface Building { p: EN[]; g: number; h: number; r?: number; n: [number, number] | null; s?: string; t?: string; f?: 1 }
 type Road = [kind: number, width: number, line: number[]];
 /** One tile as published by a region. Heights are centimetres, each the change from the one before. */
 export interface TileData { key: string; heights: number[]; cover: string; buildings: Building[]; roads: Road[]; trees: number[] }
 
-const WALL: Record<string, number> = { home: 0xe9e2d3, flats: 0xd9c4a8, shed: 0xbfb3a2, work: 0xb9c3cb, public: 0xd8b48c, other: 0xd9d6cf };
-const ROOF: Record<string, number> = { home: 0x6b4f45, flats: 0x5d5b5c, shed: 0x6a6460, work: 0x59626a, public: 0x7a5140, other: 0x66615d };
+const WALL: Record<string, number> = { home: 0xe9e2d3, flats: 0xd9c4a8, shed: 0xbfb3a2, work: 0xb9c3cb, public: 0xd8b48c, other: 0xd9d6cf, planned: 0x9cc3df };
+const ROOF: Record<string, number> = { home: 0x6b4f45, flats: 0x5d5b5c, shed: 0x6a6460, work: 0x59626a, public: 0x7a5140, other: 0x66615d, planned: 0x6f9dbd };
 
 function category(type: number): string {
   const two = Math.floor(type / 10), one = Math.floor(type / 100);
@@ -43,7 +43,7 @@ class Tris {
 }
 
 function addBuilding(t: Tris, b: Building, id: number) {
-  const kind = category(b.n?.[1] ?? 0), wall = WALL[kind], roof = ROOF[kind];
+  const kind = b.f ? "planned" : category(b.n?.[1] ?? 0), wall = WALL[kind], roof = ROOF[kind];
   const lo = b.g - 2, hi = b.g + b.h, p = b.p, n = p.length;
   for (let i = 0; i < n; i++) {
     const a = p[i], c = p[(i + 1) % n];

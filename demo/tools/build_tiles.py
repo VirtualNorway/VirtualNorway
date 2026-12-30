@@ -209,11 +209,11 @@ def build(cache, x0, y0, rings, border, left_out, changes):
     plots = [np.stack(frame(*np.array(c["plot"]).T[::-1]), 1)-mid for c in changes if "plot" in c]
     for b in (b for c in changes for b in c.get("buildings", [])):
         r = np.array(b["ring"]); u, v = to_tile(r[:,1].mean(), r[:,0].mean())
-        if (math.floor(u), math.floor(v)) != (x0, y0): continue
         p = np.stack(frame(r[:,1], r[:,0]), 1)-mid; p = p if area(p) > 0 else p[::-1]
+        x, y = cells(p); m = inside(p, x+.01, y+.01) & (abs(x) <= HW) & (abs(y) <= HW); mask[y[m]+HW, x[m]+HW] = True      # no trees on these roofs, also where they reach in from the next tile
+        if (math.floor(u), math.floor(v)) != (x0, y0): continue
         ground = float(T[np.round(p[:,1]).astype(int)+HW, np.round(p[:,0]).astype(int)+HW].min())
-        B.append({"g": round(ground, 1), "n": b["n"], "p": np.round(p, 1).tolist(), "h": round(b["top"]-ground, 1), "t": b["note"], **({"s": b["status"]} if "status" in b else {})})
-        x, y = cells(p); m = inside(p, x+.01, y+.01); mask[y[m]+HW, x[m]+HW] = True      # no trees on these roofs
+        B.append({"g": round(ground, 1), "n": b["n"], "p": np.round(p, 1).tolist(), "h": round(b["top"]-ground, 1), "t": b["note"], **({"s": b["status"]} if "status" in b else {}), **({"f": 1} if b.get("planned") else {})})
     stat.update({"buildings": len(B), "pitched roofs": sum("r" in b for b in B), "matched to the register": sum(bool(b["n"]) for b in B)})
     if P:
         px, py = np.array([t[:2] for t in P]).T; lon, lat = ap(to_ll, px, py)

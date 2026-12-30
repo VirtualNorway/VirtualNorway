@@ -5,14 +5,15 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const canvas = $<HTMLCanvasElement>("view"), touch = matchMedia("(pointer: coarse)").matches, params = new URLSearchParams(location.search);
 const EYE = 1.7, WALK = 4, RUN = 12, SKY = 0xbcd3df, RADIUS = Number(params.get("radius")) || (touch ? 1000 : 2000);
 
-/** Place names and positions: Kartverket, Stedsnavn. You start on the nearest road or path, looking towards the place. */
-const PLACES = [
+/** Place names and positions: Kartverket, Stedsnavn. You start on the nearest road or path, looking towards the place. With `air`, you start flying at that spot: metres up and pitch. */
+const PLACES: { name: string; lat: number; lon: number; heading: number; air?: [number, number] }[] = [
   { name: "Røa", lat: 59.94744, lon: 10.64273, heading: 20 },
   { name: "Røa church", lat: 59.94915, lon: 10.64329, heading: 0 },
   { name: "Hovseter school", lat: 59.94967, lon: 10.65572, heading: 200 },
   { name: "Hovseter T-bane", lat: 59.94634, lon: 10.65502, heading: 330 },
   { name: "Voksen church", lat: 59.957, lon: 10.64936, heading: 0 },
   { name: "Bogstad farm", lat: 59.97159, lon: 10.62745, heading: 0 },
+  { name: "Huseby Park (planned)", lat: 59.94605, lon: 10.6561, heading: 32, air: [60, -22] },
 ];
 
 function buildingName(type: number | undefined): string {
@@ -66,7 +67,8 @@ async function start() {
     else throw new Error("the map could not be loaded");
   };
   let started = false, feet = 0;
-  const go = (lat: number, lon: number, heading: number) => { const [e, n] = world.frame.toLocal(lat, lon); return travel(e, n, () => {
+  const go = ({ lat, lon, heading, air }: typeof PLACES[number]) => { const [e, n] = world.frame.toLocal(lat, lon); return travel(e, n, () => {
+    if (air) { setMode(true); Object.assign(me, { e, n, up: air[0], heading: THREE.MathUtils.degToRad(heading), pitch: THREE.MathUtils.degToRad(air[1]) }); return; }
     const [re, rn] = world.nearestRoad(e, n), [ce, cn] = world.collide(re, rn, 0.6);
     const towards = Math.hypot(e - ce, n - cn) > 12 ? Math.atan2(e - ce, n - cn) : THREE.MathUtils.degToRad(heading);
     Object.assign(me, { e: ce, n: cn, heading: towards, pitch: me.fly ? -0.35 : 0, up: me.fly ? me.up : EYE });
@@ -79,7 +81,7 @@ async function start() {
   };
   // tiles are built a little per frame, also before the first picture
   const early = setInterval(() => world.update(me.e, me.n, 12), 0);
-  const first = fromHash() ?? go(PLACES[0].lat, PLACES[0].lon, PLACES[0].heading);
+  const first = fromHash() ?? go(PLACES[0]);
   try { await first; } finally { clearInterval(early); }
   started = true;
   addEventListener("hashchange", () => void fromHash());
@@ -91,7 +93,7 @@ async function start() {
 
   for (const p of PLACES) {
     const b = document.createElement("button"); b.type = "button"; b.textContent = p.name;
-    b.onclick = () => { void go(p.lat, p.lon, p.heading); canvas.focus(); }; $("places").append(b);
+    b.onclick = () => { void go(p); canvas.focus(); }; $("places").append(b);
   }
   $("mode").onclick = () => { setMode(!me.fly); canvas.focus(); };
   $("about-open").onclick = () => $<HTMLDialogElement>("about").showModal();
@@ -154,7 +156,7 @@ async function start() {
     const row = (k: string, v: string) => { add("dt", k, dl); add("dd", v, dl); };
     if (b.s) row("Status", b.s);
     row("Height", `about ${(b.r ?? b.h).toFixed(1)} m`); row("Roof", b.r === undefined ? "drawn flat" : "pitched, estimated");
-    row("Building no.", b.n ? String(b.n[0]) : "not matched"); row("Quality", b.s ? "Plain volume from approved plans" : b.t ? "Plain volume from measured heights" : "Generated volume");
+    row("Building no.", b.f ? "none yet" : b.n ? String(b.n[0]) : "not matched"); row("Quality", b.f ? "Plain volume from the zoning plan" : b.s ? "Plain volume from approved plans" : b.t ? "Plain volume from measured heights" : "Generated volume");
     add("p", b.t ?? "Type and number come from Kartverket's register. The outline is detected from images and the height is calculated. Nobody has checked this building yet.");
     const p = add("p", ""), a = add("a", `${region.name}'s buildings on GitHub`, p) as HTMLAnchorElement; if (region.repository.startsWith("https://github.com/")) a.href = region.repository;
   }
