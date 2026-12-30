@@ -2,7 +2,7 @@
 
 > The first version below covered one block of 2 × 2 km. The [tiled version](#tiled-version) replaces it.
 
-Built and measured 2026-12-30. **[Open the demo](https://virtualnorway.github.io/VirtualNorway/)** · [Code](../../demo/README.md) · [Data](https://github.com/VirtualNorway/Oslo)
+Built and measured 2026-12-30. **[Open the demo](https://virtualnorway.net/)** · [Code](../../demo/README.md) · [Data](https://github.com/VirtualNorway/Oslo)
 
 A quick experiment requested by the owner: walk around Røa and Hovseter using map data only. It gives early evidence for [POC 01, 04 and 05](../roadmap/proof-of-concepts.md), but completes none of them.
 

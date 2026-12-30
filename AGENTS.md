@@ -4,7 +4,7 @@ Canonical instructions for every agent and tool. `CLAUDE.md` only imports this f
 
 ## Project
 
-Virtual Norway is an open archive of 3D buildings, improved one at a time, shown in a browser. It starts with Oslo. **Phase: inception.** The repository holds documentation and one experiment, `demo/` (live at https://virtualnorway.github.io/VirtualNorway/). Do not write production code until the owner has accepted the relevant decision records.
+Virtual Norway is an open archive of 3D buildings, improved one at a time, shown in a browser. It starts with Oslo. **Phase: inception.** The repository holds documentation and one experiment, `demo/` (live at https://virtualnorway.net/). Do not write production code until the owner has accepted the relevant decision records.
 
 ## Resume work
 

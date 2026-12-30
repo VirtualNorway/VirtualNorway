@@ -1,6 +1,6 @@
 # Handover
 
-State on 2026-12-30: inception analysis written and pushed; [Røa demo](https://virtualnorway.github.io/VirtualNorway/) live as an experiment ([results](../research/roa-demo.md), [code](../../demo/README.md)); no production code, no project licence, domain not connected. ADR-0015 and ADR-0027 are Accepted; all other decisions are Proposed.
+State on 2026-12-30: inception analysis written and pushed; [Røa demo](https://virtualnorway.net/) live as an experiment ([results](../research/roa-demo.md), [code](../../demo/README.md)); no production code, no project licence. The owner connected virtualnorway.net to the demo on 2026-12-30; `www` is not set up. ADR-0015 and ADR-0027 are Accepted; all other decisions are Proposed.
 
 The owner accepted one repository per municipality on 2026-12-30 ([ADR-0015](../decisions/ADR-0015-repository.md)): shared code here, buildings in [`Oslo`](https://github.com/VirtualNorway/Oslo) and later others. `Oslo` exists and publishes the demo's data. It has no registry or real models yet.
 

@@ -18,7 +18,7 @@ The first five block work or publication; D3 is answered. The rest can follow th
 | D10 | Cloudflare R2 rather than Azure when assets move | Decide then | – | [ADR-0026](../decisions/ADR-0026-future-infrastructure.md) |
 | D11 | Who becomes second administrator | Owner chooses | Launch | [Governance](../community/governance.md) |
 | D12 | Credit name "Virtual Norway contributors" | Yes | Credits | [Attribution](../legal/attribution.md) |
-| D13 | When to connect the domain and launch | Demo published on GitHub's address 2026-12-30 at the owner's request. Domain: after POC 11 | Launch | [ADR-0003](../decisions/ADR-0003-github-pages.md) |
+| D13 | When to connect the domain and launch | Demo published 2026-12-30 at the owner's request, and the owner connected the domain the same day. Public launch: after POC 11 | Launch | [ADR-0003](../decisions/ADR-0003-github-pages.md) |
 
 ## Letters the owner could send now
 

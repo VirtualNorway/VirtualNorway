@@ -4,7 +4,7 @@
 
 An open-source, community-driven 3D reconstruction of Norway, powered by open geospatial data, Blender and artificial intelligence. We start with Oslo.
 
-**[Walk around Røa in the first demo](https://virtualnorway.github.io/VirtualNorway/)**
+**[Walk around Røa in the first demo](https://virtualnorway.net/)**
 
 > **Status: inception.** This repository contains research, proposed architecture and one [experiment](demo/README.md): Røa and Hovseter generated from open map data. No building has been modelled by hand yet, and [virtualnorway.net](https://virtualnorway.net) is not connected. Technical decisions are proposals until the project owner accepts them.
 

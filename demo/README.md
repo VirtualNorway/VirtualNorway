@@ -1,6 +1,6 @@
 # Oslo demo
 
-Walk and fly through Røa and western Oslo: **[virtualnorway.github.io/VirtualNorway](https://virtualnorway.github.io/VirtualNorway/)**
+Walk and fly through Røa and western Oslo: **[virtualnorway.net](https://virtualnorway.net/)**
 
 A quick test with Three.js and open map data. It is **not** the planned viewer: the file format, IDs and quality checks from the [specifications](../docs/specifications/) are not used yet. [Results and measurements](../docs/research/roa-demo.md).
 
