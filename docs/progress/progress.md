@@ -14,4 +14,5 @@
 | Letters to Kartverket, OSMF, Snøhetta, Oslo kommune | **Not sent** |
 | Røa demo | **[Live](https://virtualnorway.github.io/VirtualNorway/)** 2026-12-30. [Results](../research/roa-demo.md) |
 | Tiled map for Oslo | Built and tested 2026-12-30: 43 tiles, 7,414 buildings. [Results](../research/roa-demo.md#tiled-version) |
+| New Røa senter | Plain volume from public planning decisions, and the existing centre in ten parts, published 2026-12-30. [Method](../research/roa-demo.md#a-building-newer-than-the-map-data) |
 | Experiments POC 01–15 | None completed. The Røa demo gives early evidence for 01, 04 and 05 |

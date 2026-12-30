@@ -108,7 +108,10 @@ def cells(p, pad=0):
 def grow(p, d): o = p.mean(0); v = p-o; return o+v*(1+d/np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1))
 def area(p): return np.sum(p[:,0]*np.roll(p[:,1], -1)-np.roll(p[:,0], -1)*p[:,1])/2
 
-def build(cache, x0, y0, rings, border, left_out):
+def build(cache, x0, y0, rings, border, left_out, changes):
+    # corrections with a public source: replaced outlines, cleared plots and buildings that are newer than the map data
+    for o in (o for c in changes for o in c.get("outlines", [])):
+        rings = [np.array(o["ring"]) if hit else r for r in rings if not (hit := ring_mask(np.hstack([r, np.roll(r, -1, 0)]), *o["at"]).item()) or o["ring"]]    # no ring: the outline is removed
     mid, corners = centre(x0, y0); stat = collections.Counter()
     # linear maps between the tile's own metres and other systems, fitted over the window (errors of a few centimetres)
     g = np.array([(x0+.5+i*.35, y0+.5+j*.35) for i in (-2,-1,0,1,2) for j in (-2,-1,0,1,2)]); la, lo = from_tile(g[:,0], g[:,1])
@@ -203,6 +206,14 @@ def build(cache, x0, y0, rings, border, left_out):
             rec |= {"p": np.round(q, 1).tolist(), "h": round(eave-ground, 1), "r": round(top-ground, 1)}   # ridge parallel to side 0-1
         else: rec |= {"p": np.round(p, 1).tolist(), "h": round(med-ground, 1)}
         B.append(rec)
+    plots = [np.stack(frame(*np.array(c["plot"]).T[::-1]), 1)-mid for c in changes if "plot" in c]
+    for b in (b for c in changes for b in c.get("buildings", [])):
+        r = np.array(b["ring"]); u, v = to_tile(r[:,1].mean(), r[:,0].mean())
+        if (math.floor(u), math.floor(v)) != (x0, y0): continue
+        p = np.stack(frame(r[:,1], r[:,0]), 1)-mid; p = p if area(p) > 0 else p[::-1]
+        ground = float(T[np.round(p[:,1]).astype(int)+HW, np.round(p[:,0]).astype(int)+HW].min())
+        B.append({"g": round(ground, 1), "n": b["n"], "p": np.round(p, 1).tolist(), "h": round(b["top"]-ground, 1), "t": b["note"], **({"s": b["status"]} if "status" in b else {})})
+        x, y = cells(p); m = inside(p, x+.01, y+.01); mask[y[m]+HW, x[m]+HW] = True      # no trees on these roofs
     stat.update({"buildings": len(B), "pitched roofs": sum("r" in b for b in B), "matched to the register": sum(bool(b["n"]) for b in B)})
     if P:
         px, py = np.array([t[:2] for t in P]).T; lon, lat = ap(to_ll, px, py)
@@ -222,7 +233,9 @@ def build(cache, x0, y0, rings, border, left_out):
         x, y, h = xx[i]-HW, yy[i]-HW, float(V[yy[i], xx[i]]); d = 1.5+.13*h; k = (int(x//6), int(y//6))
         if max(abs(x), abs(y)) > HW-6 or any((x-a)**2+(y-b)**2 < d*d for i1 in (-1,0,1) for j1 in (-1,0,1) for a, b in taken.get((k[0]+i1, k[1]+j1), ())): continue
         taken.setdefault(k, []).append((x, y)); trees.append((x, y, round(h*10)))
-    trees = np.array(trees, float).reshape(-1, 3); u, v = ap(to_uv, trees[:,0], trees[:,1]); lon, lat = ap(to_ll, trees[:,0], trees[:,1])
+    trees = np.array(trees, float).reshape(-1, 3)
+    for p in plots: trees = trees[~inside(p, trees[:,0], trees[:,1])]
+    u, v = ap(to_uv, trees[:,0], trees[:,1]); lon, lat = ap(to_ll, trees[:,0], trees[:,1])
     # how much forest there is around each terrain point, 0-9; the ground is drawn darker there
     C = np.zeros((CELLS+3, CELLS+3)); i, j = np.round((1-v)*CELLS).astype(int)+1, np.round(u*CELLS).astype(int)+1; k = (i >= 0) & (j >= 0) & (i < CELLS+3) & (j < CELLS+3)
     np.add.at(C, (i[k], j[k]), trees[k, 2]/150); C = sum(np.roll(C, (a, b), (0, 1)) for a in (-1,0,1) for b in (-1,0,1))[1:-1, 1:-1]
@@ -263,6 +276,7 @@ def main():
     local = a.region/".local"/"left-out.geojson"
     if not local.exists(): raise SystemExit(f"{local} is missing. Ask the region's maintainer for it before building.")
     left_out = np.vstack([np.zeros((0, 4)), *(edges(f["geometry"]) for f in json.loads(local.read_text("utf-8"))["features"])])
+    own = a.region/"changes.json"; changes = json.loads(own.read_text("utf-8"))["changes"] if own.exists() else []
     border = edges(json.loads(get(f"https://ws.geonorge.no/kommuneinfo/v1/kommuner/{MUNICIPALITY}/omrade?utkoordsys=4258", a.cache/"border.json").read_text("utf-8"))["omrade"])
     def ours(k):
         la, lo = from_tile(*np.meshgrid(k[0]+np.linspace(0, 1, 33), k[1]+np.linspace(0, 1, 33))); return ring_mask(border, lo, la).any()
@@ -281,7 +295,7 @@ def main():
     listed = {t["key"]: t for t in json.loads(world.read_text("utf-8"))["tiles"]} if world.exists() else {}
     total = collections.Counter()
     with cf.ProcessPoolExecutor(8) as ex:
-        jobs = {ex.submit(build, a.cache, x, y, [rings[i] for i in np.nonzero((np.abs(tx-x-.5) < .8) & (np.abs(ty-y-.5) < .8))[0]], border, left_out): (x, y) for x, y in keys}
+        jobs = {ex.submit(build, a.cache, x, y, [rings[i] for i in np.nonzero((np.abs(tx-x-.5) < .8) & (np.abs(ty-y-.5) < .8))[0]], border, left_out, changes): (x, y) for x, y in keys}
         for j in cf.as_completed(jobs):
             (x, y), (tile, stat) = jobs[j], j.result(); total.update(stat)
             data = json.dumps(tile, separators=(",", ":")).encode(); name = f"{Z}-{x}-{y}.{hashlib.sha256(data).hexdigest()[:8]}.json"; (out/name).write_bytes(data)

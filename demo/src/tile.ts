@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import type { EN, Frame } from "./frame";
 
-/** p outline (metres from the middle of the tile), g ground height, h wall height, r ridge height (ridge parallel to side 0-1), n building number and type */
-export interface Building { p: EN[]; g: number; h: number; r?: number; n: [number, number] | null }
+/** p outline (metres from the middle of the tile), g ground height, h wall height, r ridge height (ridge parallel to side 0-1), n building number and type,
+    s status and t note for a building added from another source than the map data */
+export interface Building { p: EN[]; g: number; h: number; r?: number; n: [number, number] | null; s?: string; t?: string }
 type Road = [kind: number, width: number, line: number[]];
 /** One tile as published by a region. Heights are centimetres, each the change from the one before. */
 export interface TileData { key: string; heights: number[]; cover: string; buildings: Building[]; roads: Road[]; trees: number[] }

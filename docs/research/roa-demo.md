@@ -53,6 +53,25 @@ Built and measured 2026-12-30, so that the area can grow. The viewer loads the t
 - **Kartverket's height service fails when asked for several files at once** and for very large files. One tile at a time takes about a second.
 - **All of Oslo in this format** would be roughly 1,300 tiles and 60 MB to download in total **[A]**, scaled from this area. Every rebuild adds changed tiles to Git history, so the data should leave Git before that.
 
+## A building newer than the map data
+
+Tested 2026-12-30 with the new Røa senter, which is being built on the corner of Vækerøveien and Griniveien. The map data still showed the demolished petrol station, merged with the existing centre.
+
+| Fact | Value | Source |
+|---|---|---|
+| Highest roof edge | 164.5 m | Oslo kommune, case 2025/12376, approval of 8 October 2026 |
+| Floors above ground | 4 | Zoning plan S-4110, field A6 |
+| Distance to the middle of Vækerøveien and Griniveien | 17.4 m and 11.8 m | Approved site plan in the same case |
+| Property boundary 12/445 | Outline to the north and east | Kartverket, CC BY 4.0 |
+| Planned opening | Autumn 2027 | [Røa Senter](https://roasenter.no/byggenytt/) |
+
+- **Result [M]:** length 29.3 m against about 29.1 m in the approved west elevation, width 30.4 m against about 29.5 m in the south elevation and about 29 m in the north. Street level differs by about 0.1 m.
+- **Only a plain volume.** The design is recent and protected, so facades, materials and signs are left out ([copyright](../legal/copyright.md)). The drawings were used to check measurements, not copied, and are not stored here.
+- **The existing centre in parts [M]:** the detected outline had joined three buildings and the petrol station into one lump with one roof height. It is now ten parts: outlines from Kartverket's property boundaries, which follow the walls here, and roof heights from the 1 m surface model. This took manual reading and does not scale to all of Oslo as it is.
+- **Not shown:** the planned homes on top of the existing centre, and technical installations on the roof.
+- **Unverified:** the municipality's case and map services state no licence for reuse. We use single figures from public decisions, not its map data. This belongs on the lawyer's list.
+- **To do:** replace the volume when new height data covers the finished building.
+
 ## What it suggests
 
 - The permissive sources give a recognisable suburb without OpenStreetMap. This supports [ADR-0012](../decisions/ADR-0012-baseline-footprints.md) for detached houses. It says nothing about closed city blocks.

@@ -152,9 +152,10 @@ async function start() {
     const x = add("button", "×"); x.className = "x"; x.setAttribute("aria-label", "Close"); x.onclick = () => select(null, -1);
     add("h2", buildingName(b.n?.[1])); const dl = add("dl", "");
     const row = (k: string, v: string) => { add("dt", k, dl); add("dd", v, dl); };
+    if (b.s) row("Status", b.s);
     row("Height", `about ${(b.r ?? b.h).toFixed(1)} m`); row("Roof", b.r === undefined ? "drawn flat" : "pitched, estimated");
-    row("Building no.", b.n ? String(b.n[0]) : "not matched"); row("Quality", "Generated volume");
-    add("p", "Type and number come from Kartverket's register. The outline is detected from images and the height is calculated. Nobody has checked this building yet.");
+    row("Building no.", b.n ? String(b.n[0]) : "not matched"); row("Quality", b.s ? "Plain volume from approved plans" : b.t ? "Plain volume from measured heights" : "Generated volume");
+    add("p", b.t ?? "Type and number come from Kartverket's register. The outline is detected from images and the height is calculated. Nobody has checked this building yet.");
     const p = add("p", ""), a = add("a", `${region.name}'s buildings on GitHub`, p) as HTMLAnchorElement; if (region.repository.startsWith("https://github.com/")) a.href = region.repository;
   }
 

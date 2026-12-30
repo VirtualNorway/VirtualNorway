@@ -53,6 +53,10 @@ python tools/check_tiles.py ../../Oslo
 - The builder needs `.local/left-out.geojson` in the Oslo folder: properties the maintainer leaves out. The file is not in Git. Ask the maintainer.
 - Heights come from Kartverket one file at a time, about 3 seconds a tile.
 
+## Correct a building
+
+Add an entry to `changes.json` in the Oslo folder, then rebuild its tile. An entry can replace a wrong outline, clear a plot of trees, and add a building that is newer than the map data. Name a public source for every figure, and keep modern buildings as plain volumes.
+
 ## Publish
 
 Changes in `demo/` are published when they reach `main`. Changes to the data are published from the Oslo repository. Neither can write to the other.
