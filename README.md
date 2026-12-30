@@ -4,13 +4,15 @@
 
 An open-source, community-driven 3D reconstruction of Norway, powered by open geospatial data, Blender and artificial intelligence. We start with Oslo.
 
-> **Status: inception.** This repository contains research and proposed architecture. There is no viewer, tool or model yet, and [virtualnorway.net](https://virtualnorway.net) is not published. Every technical decision is a proposal until the project owner accepts it.
+**[Walk around Røa in the first demo](https://virtualnorway.github.io/VirtualNorway/)**
+
+> **Status: inception.** This repository contains research, proposed architecture and one [experiment](demo/README.md): Røa and Hovseter generated from open map data. No building has been modelled by hand yet, and [virtualnorway.net](https://virtualnorway.net) is not connected. Technical decisions are proposals until the project owner accepts them.
 
 ## The idea
 
 Open data gives every building a simple shape in the right place. People, with or without AI agents, then improve one building at a time. Each building keeps a permanent page showing who made it, which sources were used and how certain each detail is. Models can be opened in Blender and reused in browsers, Unity and other tools.
 
-This repository is for the shared viewer, tools and documentation. Buildings will live in one repository per municipality, starting with Oslo ([design](docs/architecture/repository.md)).
+This repository is for the shared viewer, tools and documentation. Buildings live in one repository per municipality, starting with [Oslo](https://github.com/VirtualNorway/Oslo) ([design](docs/architecture/repository.md)).
 
 ## Start here
 

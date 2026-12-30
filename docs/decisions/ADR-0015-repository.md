@@ -24,7 +24,7 @@ Blender files stay in Git history forever and will outgrow one repository. Peopl
 ## Decision
 
 - `VirtualNorway` holds the viewer, tools, schemas, shared components, documentation and the list of regions. It never holds real buildings.
-- Each municipality gets a repository holding only its buildings and registry. The first is `oslo`.
+- Each municipality gets a repository holding only its buildings and registry. The first is `oslo` (created 2026-12-30 with the name [`Oslo`](https://github.com/VirtualNorway/Oslo)).
 - Each municipality repository checks and publishes **its own files to its own Pages site**, using workflows and tools pinned from `VirtualNorway`. The viewer combines the sites.
 - Create a municipality repository only when a maintainer is ready. Create `oslo` before the first permanent registry or real model is committed.
 - Municipality names never appear in building IDs, folder paths inside a repository, or permanent links.

@@ -4,7 +4,7 @@ Status: repository structure **Accepted** 2026-12-30 ([ADR-0015](../decisions/AD
 
 ## Recommendation
 
-One repository for shared code, and one per municipality for buildings. Plain Git, **no Git LFS**, no generated files. The first municipality repository is `oslo`. **It has not been created.**
+One repository for shared code, and one per municipality for buildings. Plain Git, **no Git LFS**, no generated files. The first municipality repository is [`Oslo`](https://github.com/VirtualNorway/Oslo), created by the owner on 2026-12-30. It holds only generated data for the [Røa demo](../research/roa-demo.md) so far, not the layout below. Web addresses need the capital O.
 
 ```mermaid
 flowchart LR
@@ -83,7 +83,7 @@ People rarely need to know: the building panel's "improve this" link and `vn sta
 | Brief | Proposal | Reason |
 |---|---|---|
 | Everything in one repository | Code separate from buildings | Models stay in history for good, and each town can have its own reviewers |
-| `norway/oslo/bjorvika/buildings/` | `15/{x}/{y}/{id}` inside `oslo` | Neighbourhood borders are disputed and change. A tile never does, still allows checking out one area, and keeps folders small |
+| `norway/oslo/bjorvika/buildings/` | `15/{x}/{y}/{id}` inside `Oslo` | Neighbourhood borders are disputed and change. A tile never does, still allows checking out one area, and keeps folders small |
 | `exports/threejs/`, `exports/unity/` | Nothing | Generated; one GLB serves both |
 | `sources.json`, `README.md` per building | Inside `building.json` | One file to keep consistent |
 | `blender/generate.py` | `recipe.json` | No contributed code in builds |
@@ -150,8 +150,8 @@ The first limit is history from hand-made buildings, not the website. With the [
 | Stage | Structure | Trigger to move on |
 |---|---|---|
 | Tools and synthetic tests | `VirtualNorway` only | First permanent registry or real model |
-| Pilot, inner Oslo | Plus `oslo` | At 1 GB, measure clone time and file sizes. At 4 GB, split |
-| All of Oslo | Possibly several, for example `oslo` and `oslo-west`, divided by whole tiles and listed as separate regions | A part reaches 4 GB again |
+| Pilot, inner Oslo | Plus `Oslo` | At 1 GB, measure clone time and file sizes. At 4 GB, split |
+| All of Oslo | Possibly several, for example `Oslo` and `Oslo-West`, divided by whole tiles and listed as separate regions | A part reaches 4 GB again |
 | Several cities | One repository per municipality with its own maintainer | – |
 | Nationwide | Text in Git, binary files in object storage addressed by hash, fetched by `vn` | More repositories than the maintainers can keep up to date |
 

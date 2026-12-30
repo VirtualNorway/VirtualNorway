@@ -148,7 +148,7 @@ Push rulesets can block by file size, path and extension, but only for **private
 
 Partial clone plus sparse checkout lets a contributor fetch one district instead of the whole model library. A committed `.lfsconfig` with `lfs.fetchexclude` can do the same for LFS files.
 
-> **Reconciled 2026-12-30.** Two proposals below were changed: the separate model repository is divided **by municipality**, starting with `oslo` ([ADR-0015](../decisions/ADR-0015-repository.md)), and generated GLB files are **not** committed ([ADR-0009](../decisions/ADR-0009-binary-storage.md)). The `.blend` cap is 25 MB.
+> **Reconciled 2026-12-30.** Two proposals below were changed: the separate model repository is divided **by municipality**, starting with `Oslo` ([ADR-0015](../decisions/ADR-0015-repository.md)), and generated GLB files are **not** committed ([ADR-0009](../decisions/ADR-0009-binary-storage.md)). The `.blend` cap is 25 MB.
 
 ## 9. Implications for Virtual Norway
 

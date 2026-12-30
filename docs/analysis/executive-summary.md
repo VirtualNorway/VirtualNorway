@@ -25,14 +25,14 @@ Three findings change the original idea:
 | 9 | What is automatic? | Terrain, position, height, volumes, probably simple roofs, repetition, export, detail levels, checks |
 | 10 | What needs people or AI? | Facades, materials, ornament, landmarks, history. AI proposes, people confirm. [AI research](../research/ai-modelling.md) |
 | 11 | A modelling SDK? | **Not now.** One data-driven recipe type for 1890s apartment buildings. [ADR-0017](../decisions/ADR-0017-procedural-modelling.md) |
-| 12 | Repository organisation? | One for shared code, one per municipality for buildings, starting with `oslo`. Stable tile and ID folders inside. [Repository](../architecture/repository.md) |
+| 12 | Repository organisation? | One for shared code, one per municipality for buildings, starting with `Oslo`. Stable tile and ID folders inside. [Repository](../architecture/repository.md) |
 | 13 | Biggest legal risks? | Protected architecture, share-alike footprints, unlawful reference images. [Copyright](../legal/copyright.md) |
 | 14 | Biggest technical risks? | Footprints in closed blocks, unsafe `.blend` files, phone memory, history growth |
 | 15 | Operating costs? | **NOK 0 a month** through all of Oslo in our model, plus about NOK 240 a year for the domain. Legal advice comes extra. [Costs](../operations/capacity-and-cost.md) |
 | 16 | When more hosting? | At 800 MB, 70 GB a month, or a popular launch. One setting moves the assets. [Migration](../architecture/infrastructure.md) |
 | 17 | Owner decisions? | Thirteen, five of them urgent. [List](decisions-and-open-questions.md) |
 | 18 | What needs testing? | Footprints, roofs, export across systems, Unity directions, AI time savings, phones, whether strangers contribute |
-| 19 | Where first? | **Birkelunden, Grünerløkka.** [Pilot](../roadmap/oslo-pilot.md) |
+| 19 | Where first? | The first test is at **Røa**, chosen by the owner and [published](../research/roa-demo.md). For detailed buildings we recommend **Birkelunden, Grünerløkka**; not decided. [Pilot](../roadmap/oslo-pilot.md) |
 | 20 | First ten tasks? | [Backlog](../roadmap/backlog.md#first-ten-engineering-tasks); six need neither Oslo data nor legal answers |
 
 ## The design in five sentences

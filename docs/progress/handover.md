@@ -1,8 +1,8 @@
 # Handover
 
-State on 2026-12-30: inception analysis written, no production code, no licence, nothing published. ADR-0015 is Accepted; all other decisions are Proposed.
+State on 2026-12-30: inception analysis written and pushed; [Røa demo](https://virtualnorway.github.io/VirtualNorway/) live as an experiment ([results](../research/roa-demo.md), [code](../../demo/README.md)); no production code, no project licence, domain not connected. ADR-0015 is Accepted; all other decisions are Proposed.
 
-The owner accepted one repository per municipality on 2026-12-30 ([ADR-0015](../decisions/ADR-0015-repository.md)): shared code here, buildings in `oslo` and later others. **The `oslo` repository does not exist yet**; the owner creates it before the first permanent registry or real model.
+The owner accepted one repository per municipality on 2026-12-30 ([ADR-0015](../decisions/ADR-0015-repository.md)): shared code here, buildings in [`Oslo`](https://github.com/VirtualNorway/Oslo) and later others. `Oslo` exists and publishes the demo's data. It has no registry or real models yet.
 
 ## Next
 
@@ -25,13 +25,15 @@ The owner accepted one repository per municipality on 2026-12-30 ([ADR-0015](../
 | Unity glTFast lacks `KHR_meshopt_compression` and WebP | Use the `EXT_` variant and KTX2 |
 | `BatchedTilesPlugin` conflicts with building selection | Do not combine |
 | Three.js r188 is newer than some add-ons allow | Check ranges before pinning |
+| Pages addresses distinguish upper and lower case | `/Oslo/`, never `/oslo/` |
+| Building status and type codes | Look them up in Geonorge's code list; do not guess |
 | OpenStreetMap baseline plus individual replacements | Licence risk, [ADR-0012](../decisions/ADR-0012-baseline-footprints.md) |
 
 ## How the evidence was made
 
 - Seven research packages, six by separate agents that read primary sources. Page contents were partly read through a summarising tool, so check exact wording before quoting law or terms.
 - Own measurements: coordinates ([script](../research/evidence/projection_check.py)), Blender export ([method](../research/blender.md#measurements)), HTTP headers ([platform](../research/github-platform.md)).
-- **Not tested:** anything in Unity, any real Oslo dataset beyond sampled points, Microsoft footprint quality, containers, phones.
+- **Not tested:** anything in Unity, Microsoft footprint accuracy against reality, containers, real phones.
 - Limits, prices and versions are from 2026-12-30. Recheck before relying on them.
 
 ## Checks to rerun after changes

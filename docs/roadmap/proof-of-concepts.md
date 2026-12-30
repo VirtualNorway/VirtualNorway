@@ -187,17 +187,17 @@ Every result is written to `docs/research/experiments/poc-NN.md`: method, versio
 | Informs | ADR-0021 |
 
 ## POC 11
-**Full contribution cycle.** Pull request from a fork of `oslo` to live site.
+**Full contribution cycle.** Pull request from a fork of `Oslo` to live site.
 
 | | |
 |---|---|
 | Hypothesis | It works without secrets in fork workflows, and without any key shared between repositories. |
 | Depends on | 03, 09, 10 |
 | Data | Test account or helper with a fork |
-| Approach | Connect `oslo` to the shared workflows at a fixed commit. Submit, check, review, merge, publish, revert. Include a harmless file that tries to run a script and reach the network. |
+| Approach | Connect `Oslo` to the shared workflows at a fixed commit. Submit, check, review, merge, publish, revert. Include a harmless file that tries to run a script and reach the network. |
 | Effort, cost | 11–17 h, including 3–5 h for the separate repository; NOK 0 |
 | Measure | Time per step, permissions, blocked attacks |
-| Success | Merge in `oslo` to visible in the viewer ≤ 15 min, with nothing done in `VirtualNorway`; script and network blocked; revert ≤ 15 min |
+| Success | Merge in `Oslo` to visible in the viewer ≤ 15 min, with nothing done in `VirtualNorway`; script and network blocked; revert ≤ 15 min |
 | Failure means | Report or publishing needs privileged fork workflows: redesign |
 | Informs | ADR-0015, ADR-0020, ADR-0022 |
 

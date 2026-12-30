@@ -19,7 +19,9 @@ Status: **Proposed**. Stories refer to [requirements](../requirements/functional
 
 Tasks 1–6 need no Oslo data and no legal answers, so work can begin while questions are out.
 
-**Before task 10, the owner creates the `oslo` repository** ([layout](../architecture/repository.md#municipality-repository)). Permanent IDs and real models are committed only there. Tasks 7–9 keep their code in `VirtualNorway` and their downloads outside Git.
+The [Røa demo](../research/roa-demo.md) is a separate experiment and does not complete any of these tasks.
+
+**The `Oslo` repository exists since 2026-12-30** ([layout](../architecture/repository.md#municipality-repository)). Permanent IDs and real models are committed only there. Tasks 7–9 keep their code in `VirtualNorway` and their downloads outside Git.
 
 ## Epics and stories
 

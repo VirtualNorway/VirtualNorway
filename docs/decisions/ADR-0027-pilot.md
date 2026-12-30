@@ -2,6 +2,8 @@
 
 **Status:** Proposed, 2026-12-30. Awaiting project owner.
 
+> **Note 2026-12-30:** the owner chose Røa as the starting point for the first Oslo test, and the [Røa demo](../research/roa-demo.md) is published. Whether Røa also replaces Birkelunden as the area for detailed buildings has not been decided.
+
 ## Context
 
 The first area must be lawful, repeatable and attractive.
@@ -16,6 +18,7 @@ The first area must be lawful, repeatable and attractive.
 | Opera House and Bjørvika | World-famous | Protected modern architecture |
 | Kvadraturen | Old and varied, best OSM tags | Little reuse; next to military fortress; OSM not usable |
 | Sofienberg | Most uniform | No strong landmark |
+| Røa and Hovseter | Owner knows the area; demo data exists; detached houses suit the open outlines | Rights not researched; later 20th-century architects may still be protected; less reuse of 1890s recipes |
 
 ## Proposed decision
 

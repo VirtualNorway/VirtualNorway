@@ -4,7 +4,7 @@ Status: **Proposed** ([ADR-0020](../decisions/ADR-0020-contribution-workflow.md)
 
 ## The path
 
-Buildings are contributed to the repository of their municipality, at first `oslo`. Tools, viewer and components are contributed to `VirtualNorway` ([which repository?](../architecture/repository.md#which-repository)).
+Buildings are contributed to the repository of their municipality, at first `Oslo`. Tools, viewer and components are contributed to `VirtualNorway` ([which repository?](../architecture/repository.md#which-repository)).
 
 ```mermaid
 sequenceDiagram

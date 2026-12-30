@@ -85,7 +85,7 @@ What follows from this:
 - A merged building is visible in the viewer without any action in `VirtualNorway`.
 - Its permanent link works at once: until the static page exists, the 404 page opens the viewer, which looks the ID up in each region. The page with its preview image for sharing follows within about a day.
 - Scheduled runs [can be delayed, and stop after 60 days without activity in the repository](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The same workflow can always be started by hand.
-- Regions keep GitHub's own address, for example `https://virtualnorway.github.io/oslo/`. It does not show in the visitor's address bar, no DNS entry is needed, and files from a region cannot run as part of the main site. **[H]**, tested in [POC 03](../roadmap/proof-of-concepts.md#poc-03).
+- Regions keep GitHub's own address, for example `https://virtualnorway.github.io/Oslo/`. It does not show in the visitor's address bar, no DNS entry is needed, and files from a region cannot run as part of the main site. **[H]**, tested in [POC 03](../roadmap/proof-of-concepts.md#poc-03).
 
 ## Workflows
 

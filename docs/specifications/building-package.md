@@ -2,7 +2,7 @@
 
 Status: **Proposed** ([ADR-0014](../decisions/ADR-0014-identity.md), [ADR-0007](../decisions/ADR-0007-source-of-truth.md)). Schema: [`building.schema.json`](schemas/building.schema.json). Example: [`building.json`](examples/building.json) (fictional).
 
-A building package is everything a contributor touches. One folder, one building, one pull request. It lives in the repository of its municipality, such as `oslo` ([layout](../architecture/repository.md#municipality-repository)).
+A building package is everything a contributor touches. One folder, one building, one pull request. It lives in the repository of its municipality, such as `Oslo` ([layout](../architecture/repository.md#municipality-repository)).
 
 ```text
 world/15/17363/9529/vnb-7k3m9q2xwd/

@@ -58,7 +58,7 @@ Phases 7 and 8 cannot be estimated honestly before phase 5 shows how many people
 
 | | |
 |---|---|
-| Deliverables | POC 01, 04, 05, 06, 09: data, terrain, baseline, one apartment building at Q3; `oslo` repository, created by the owner before the first permanent registry or model |
+| Deliverables | POC 01, 04, 05, 06, 09: data, terrain, baseline, one apartment building at Q3; `Oslo` repository (created 2026-12-30) with the first permanent registry and model |
 | Depends on | Phase 1; own photographs |
 | Risks | **Footprint quality**; roof shape from 1 m data; AI slower than hoped |
 | Accepted when | Pilot tiles show terrain and all buildings, one replaced by a detailed model |

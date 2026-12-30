@@ -4,7 +4,7 @@ Canonical instructions for every agent and tool. `CLAUDE.md` only imports this f
 
 ## Project
 
-Virtual Norway is an open archive of 3D buildings, improved one at a time, shown in a browser. It starts with Oslo. **Phase: inception.** The repository holds documentation only. Do not write production code until the owner has accepted the relevant decision records.
+Virtual Norway is an open archive of 3D buildings, improved one at a time, shown in a browser. It starts with Oslo. **Phase: inception.** The repository holds documentation and one experiment, `demo/` (live at https://virtualnorway.github.io/VirtualNorway/). Do not write production code until the owner has accepted the relevant decision records.
 
 ## Resume work
 
@@ -47,7 +47,7 @@ Virtual Norway is an open archive of 3D buildings, improved one at a time, shown
 - Labels: **[A]** assumption, **[H]** hypothesis needing an experiment, **[M]** measured by us, **Unverified**.
 - Numbers that change (limits, prices, versions) belong in `docs/research/`; other documents link there.
 - Schemas in `docs/specifications/schemas/` are normative. After a change, all examples must still validate.
-- Repositories: shared code and documentation belong here, real buildings in their municipality's repository (first `oslo`, not created yet). See `docs/architecture/repository.md`.
+- Repositories: shared code and documentation belong here, real buildings in their municipality's repository (first [`Oslo`](https://github.com/VirtualNorway/Oslo), capital O also in web addresses). See `docs/architecture/repository.md`.
 - Coordinates: read `docs/specifications/coordinate-systems.md` before touching any.
 
 ## Map
@@ -63,3 +63,4 @@ Virtual Norway is an open archive of 3D buildings, improved one at a time, shown
 | `docs/roadmap/` | Pilot, experiments, phases, backlog |
 | `docs/community/`, `docs/operations/` | People, cost |
 | `docs/progress/` | Plan, status, handover |
+| `demo/` | Røa demo: an experiment, not the production viewer |

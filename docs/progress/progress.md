@@ -9,7 +9,8 @@
 | 29 decision records | Written. ADR-0015 **Accepted** 2026-12-30, the other 28 **Proposed** |
 | Roadmap, community, cost, risks, summary | Done 2026-12-30 |
 | Link, schema, diagram and consistency check | Done 2026-12-30. Internal links, all diagrams and 5 examples pass. blender.org, npmjs.com and the FlightGear wiki refuse automated checks; open those by hand |
-| Repository design changed to one per municipality | Accepted and documented 2026-12-30; **`oslo` not created** |
+| Repository design changed to one per municipality | Accepted and documented 2026-12-30; owner created `Oslo` the same day |
 | Owner decisions D1–D13 | **Open**, except the repository part of D6 |
 | Letters to Kartverket, OSMF, Snøhetta, Oslo kommune | **Not sent** |
-| Experiments POC 01–15 | **Not started** |
+| Røa demo | **[Live](https://virtualnorway.github.io/VirtualNorway/)** 2026-12-30. [Results](../research/roa-demo.md) |
+| Experiments POC 01–15 | None completed. The Røa demo gives early evidence for 01, 04 and 05 |
