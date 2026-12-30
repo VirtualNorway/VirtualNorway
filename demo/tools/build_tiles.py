@@ -109,7 +109,17 @@ def cells(p, pad=0):
 def grow(p, d): o = p.mean(0); v = p-o; return o+v*(1+d/np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1))
 def area(p): return np.sum(p[:,0]*np.roll(p[:,1], -1)-np.roll(p[:,0], -1)*p[:,1])/2
 
-def build(cache, x0, y0, rings, border, left_out, changes, models):
+def paint(look, height):
+    """colours for one building; stripes are given from the roof down and leave as heights above the ground"""
+    out = {"w": look["wall"], "r": look["roof"]}; s = []
+    if "ends" in look: out["e"] = look["ends"]
+    for i in range(40 if "every" in look else 1):
+        for a, b, c in look.get("stripes", []):
+            z1, z0 = height-a-i*look.get("every", 0), height-b-i*look.get("every", 0)
+            if z0 > .4: s.append([round(z0, 2), round(z1, 2), c])
+    return out | ({"s": s} if s else {})
+
+def build(cache, x0, y0, rings, border, left_out, changes, models, looks):
     # corrections with a public source: replaced outlines, cleared plots and buildings that are newer than the map data
     for o in (o for c in changes for o in c.get("outlines", [])):
         rings = [np.array(o["ring"]) if hit else r for r in rings if not (hit := ring_mask(np.hstack([r, np.roll(r, -1, 0)]), *o["at"]).item()) or o["ring"]]    # no ring: the outline is removed
@@ -205,12 +215,14 @@ def build(cache, x0, y0, rings, border, left_out, changes, models):
         l_, h_ = p.min(0)-4, p.max(0)+4; near_ = [t for t in P if l_[0] < t[0] < h_[0] and l_[1] < t[1] < h_[1]]
         hit = [t for t in near_ if inside(p, t[0], t[1])] or [t for t in near_ if inside(grow(p, 3), t[0], t[1])]
         rec = {"g": round(ground, 1), "n": [hit[0][2], hit[0][3]] if hit else None}
+        look = next((l for l in looks if (hit and hit[0][2] in l.get("numbers", [])) or any(inside(p, *(np.stack(frame(a[1], a[0]))-mid)[:, None]).item() for a in l.get("at", []))), None)
         if roof and roof[8]-ground > 1.5:
             _, ax, al, lo_, hi_, lo2, hi2, top, eave = roof
             q = np.array([al*s2+ax*s1 for s1, s2 in ((lo_, lo2), (lo_, hi2), (hi_, hi2), (hi_, lo2))])
             if area(q) < 0: q = q[[1, 0, 3, 2]]
             rec |= {"p": np.round(q, 1).tolist(), "h": round(eave-ground, 1), "r": round(top-ground, 1)}   # ridge parallel to side 0-1
         else: rec |= {"p": np.round(p, 1).tolist(), "h": round(med-ground, 1)}
+        if look: rec["l"] = paint(look, rec["h"]); stat["coloured from photos"] += 1
         B.append(rec)
     plots = [np.stack(frame(*np.array(c["plot"]).T[::-1]), 1)-mid for c in changes if "plot" in c]
     for b in (b for c in changes for b in c.get("buildings", [])):
@@ -219,7 +231,9 @@ def build(cache, x0, y0, rings, border, left_out, changes, models):
         x, y = cells(p); m = inside(p, x+.01, y+.01) & (abs(x) <= HW) & (abs(y) <= HW); mask[y[m]+HW, x[m]+HW] = True      # no trees on these roofs, also where they reach in from the next tile
         if (math.floor(u), math.floor(v)) != (x0, y0): continue
         ground = float(T[np.round(p[:,1]).astype(int)+HW, np.round(p[:,0]).astype(int)+HW].min())
-        B.append({"g": round(ground, 1), "n": b["n"], "p": np.round(p, 1).tolist(), "h": round(b["top"]-ground, 1), "t": b["note"], **({"s": b["status"]} if "status" in b else {}), **({"f": 1} if b.get("planned") else {})})
+        B.append({"g": round(ground, 1), "n": b["n"], "p": np.round(p, 1).tolist(), "h": round(b["top"]-ground, 1), "t": b["note"], **({"s": b["status"]} if "status" in b else {}), **({"f": 1} if b.get("planned") else {}),
+                  **{k: b[f] for k, f in (("k", "name"), ("q", "quality")) if f in b}, **({"m": 1} if b.get("marker") else {}),
+                  **({"l": paint(next(l for l in looks if l["name"] == b["look"]), b["top"]-ground)} if "look" in b else {})})
     for b, p, o in modelled:
         x, y = cells(p); m = inside(grow(p, 2), x+.01, y+.01) & (abs(x) <= HW) & (abs(y) <= HW); mask[y[m]+HW, x[m]+HW] = True
         u, v = ap(to_uv, *p.mean(0))
@@ -256,15 +270,11 @@ def build(cache, x0, y0, rings, border, left_out, changes, models):
     trees = trees[here(u, v) & ring_mask(border, lon, lat)]; trees[:, :2] *= 10; stat["trees"] = len(trees)
 
     # roads, cut at the edges of the tile
-    seen, lines = set(), []
-    for o in json.loads((cache/f"roads-{x0}-{y0}.json").read_text("utf-8")):
-        k, geo = ROADS.get(o["typeVeg"]), o["geometri"]
-        if k is None or o["detaljnivå"] == "Vegtrase" or geo.get("medium") in ("U", "B", "W") or geo["wkt"] in seen: continue
-        seen.add(geo["wkt"]); q = np.array([[float(v) for v in t.split()[:2]] for t in re.search(r"\((.*)\)", geo["wkt"])[1].split(",")])
-        q = np.stack(ap(inv(to33), q[:,0], q[:,1]), 1); uv = np.stack(ap(to_uv, q[:,0], q[:,1]), 1)
-        lanes = len([f for f in o.get("feltoversikt", []) if re.fullmatch(r"\d+", f)]) or 1; w = max(3.2, 3*lanes) if k == 0 else 2.2; line = []
+    def cut(q):
+        """the parts of a line that lie in this tile and inside the border"""
+        uv, line, out = np.stack(ap(to_uv, q[:,0], q[:,1]), 1), [], []
         def close():
-            if len(line) > 1: lines.append([k, round(w, 1), [round(float(v), 1) for t in line for v in t]])
+            if len(line) > 1: out.append([round(float(v), 1) for t in line for v in t])
             line.clear()
         for a, b, ua, ub in zip(q, q[1:], uv, uv[1:]):
             ts = sorted({0., 1., *(float((s-ua[i])/(ub[i]-ua[i])) for i in (0, 1) for s in (0, 1) if (ua[i] < s) != (ub[i] < s))})
@@ -275,11 +285,27 @@ def build(cache, x0, y0, rings, border, left_out, changes, models):
                     line.append(a+(b-a)*t1)
                 else: close()
         close()
+        return out
+    seen, lines = set(), []
+    for o in json.loads((cache/f"roads-{x0}-{y0}.json").read_text("utf-8")):
+        k, geo = ROADS.get(o["typeVeg"]), o["geometri"]
+        if k is None or o["detaljnivå"] == "Vegtrase" or geo.get("medium") in ("U", "B", "W") or geo["wkt"] in seen: continue
+        seen.add(geo["wkt"]); q = np.array([[float(v) for v in t.split()[:2]] for t in re.search(r"\((.*)\)", geo["wkt"])[1].split(",")])
+        q = np.stack(ap(inv(to33), q[:,0], q[:,1]), 1)
+        lanes = len([f for f in o.get("feltoversikt", []) if re.fullmatch(r"\d+", f)]) or 1; w = max(3.2, 3*lanes) if k == 0 else 2.2
+        lines += [[k, round(w, 1), l] for l in cut(q)]
+    # planned routes: dashed where they run underground
+    plans = []
+    for r in (r for c in changes for r in c.get("routes", [])):
+        q = np.array(r["line"]); q = np.stack(frame(q[:,1], q[:,0]), 1)-mid; s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
+        for a in np.arange(0, s[-1], r["dash"]*1.6) if "dash" in r else [0]:
+            b = min(a+r["dash"], s[-1]) if "dash" in r else s[-1]; t = np.r_[a, s[(s > a) & (s < b)], b]
+            plans += [[r["width"], l] for l in cut(np.stack([np.interp(t, s, q[:,i]) for i in (0, 1)], 1))]
     stat["road pieces"] = len(lines)
 
     d = np.diff(G, axis=1, prepend=0); d[1:, 0] = np.diff(G[:, 0])       # each number is the change from the one before, rows from the south
     return {"key": f"{Z}/{x0}/{y0}", "heights": d.ravel().tolist(), "cover": "".join(map(str, np.clip(np.round(C/4*9), 0, 9).astype(int).ravel())),
-            "buildings": B, "roads": lines, "trees": trees.astype(int).ravel().tolist()}, dict(stat)
+            "buildings": B, "roads": lines, **({"plans": plans} if plans else {}), "trees": trees.astype(int).ravel().tolist()}, dict(stat)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -290,7 +316,7 @@ def main():
     local = a.region/".local"/"left-out.geojson"
     if not local.exists(): raise SystemExit(f"{local} is missing. Ask the region's maintainer for it before building.")
     left_out = np.vstack([np.zeros((0, 4)), *(edges(f["geometry"]) for f in json.loads(local.read_text("utf-8"))["features"])])
-    own = a.region/"changes.json"; changes = json.loads(own.read_text("utf-8"))["changes"] if own.exists() else []; models = list(recipes.load(a.region/"recipes"))
+    own = a.region/"changes.json"; changes = json.loads(own.read_text("utf-8"))["changes"] if own.exists() else []; models = list(recipes.load(a.region/"recipes")); look = a.region/"colours.json"; looks = json.loads(look.read_text("utf-8"))["looks"] if look.exists() else []
     border = edges(json.loads(get(f"https://ws.geonorge.no/kommuneinfo/v1/kommuner/{MUNICIPALITY}/omrade?utkoordsys=4258", a.cache/"border.json").read_text("utf-8"))["omrade"])
     def ours(k):
         la, lo = from_tile(*np.meshgrid(k[0]+np.linspace(0, 1, 33), k[1]+np.linspace(0, 1, 33))); return ring_mask(border, lo, la).any()
@@ -309,7 +335,7 @@ def main():
     listed = {t["key"]: t for t in json.loads(world.read_text("utf-8"))["tiles"]} if world.exists() else {}
     total = collections.Counter()
     with cf.ProcessPoolExecutor(8) as ex:
-        jobs = {ex.submit(build, a.cache, x, y, [rings[i] for i in np.nonzero((np.abs(tx-x-.5) < .8) & (np.abs(ty-y-.5) < .8))[0]], border, left_out, changes, models): (x, y) for x, y in keys}
+        jobs = {ex.submit(build, a.cache, x, y, [rings[i] for i in np.nonzero((np.abs(tx-x-.5) < .8) & (np.abs(ty-y-.5) < .8))[0]], border, left_out, changes, models, looks): (x, y) for x, y in keys}
         for j in cf.as_completed(jobs):
             (x, y), (tile, stat) = jobs[j], j.result(); total.update(stat)
             data = json.dumps(tile, separators=(",", ":")).encode(); name = f"{Z}-{x}-{y}.{hashlib.sha256(data).hexdigest()[:8]}.json"; (out/name).write_bytes(data)

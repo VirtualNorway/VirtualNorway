@@ -8,6 +8,8 @@ The demo's map is split into tiles, and more of Oslo is added [by naming new til
 
 Setra borettslag has [simplified facades from a recipe](../research/roa-demo.md#a-simplified-model-from-a-recipe). The owner approved publishing them on 2026-12-30. The architects have not been asked, and parts of numbers 68 and 84 are guessed.
 
+About 60 more buildings have [colours from drone photos](../research/roa-demo.md#colours-from-drone-photos-and-røa-x), and Røa X and the [planned Røa tunnel](../research/roa-demo.md#a-planned-tunnel) are added. The owner approved publishing them on 2026-12-30; the architects have not been asked. The tunnel route is undecided: check it again after the comment period ends on 4 January 2027.
+
 ## Next
 
 1. Owner answers [D1, D2, D4 and D5](../analysis/decisions-and-open-questions.md#decisions-needed).

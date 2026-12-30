@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { ghost } from "./tile";
 import { World, type Region, type Tile } from "./world";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -8,6 +9,7 @@ const EYE = 1.7, WALK = 4, RUN = 12, SKY = 0xbcd3df, RADIUS = Number(params.get(
 /** Place names and positions: Kartverket, Stedsnavn. You start on the nearest road or path, looking towards the place. With `air`, you start flying at that spot: metres up and pitch. */
 const PLACES: { name: string; lat: number; lon: number; heading: number; air?: [number, number] }[] = [
   { name: "Røa", lat: 59.94744, lon: 10.64273, heading: 20 },
+  { name: "Røa X", lat: 59.94639, lon: 10.64349, heading: 25, air: [55, -28] },
   { name: "Røa church", lat: 59.94915, lon: 10.64329, heading: 0 },
   { name: "Hovseter school", lat: 59.94967, lon: 10.65572, heading: 200 },
   { name: "Setra borettslag", lat: 59.95075, lon: 10.6516, heading: 138, air: [42, -22] },
@@ -15,6 +17,7 @@ const PLACES: { name: string; lat: number; lon: number; heading: number; air?: [
   { name: "Voksen church", lat: 59.957, lon: 10.64936, heading: 0 },
   { name: "Bogstad farm", lat: 59.97159, lon: 10.62745, heading: 0 },
   { name: "Huseby Park (planned)", lat: 59.94605, lon: 10.6561, heading: 32, air: [60, -22] },
+  { name: "Røa tunnel (planned)", lat: 59.9457, lon: 10.6385, heading: 30, air: [430, -52] },
 ];
 
 function buildingName(type: number | undefined): string {
@@ -72,7 +75,7 @@ async function start() {
     if (air) { setMode(true); Object.assign(me, { e, n, up: air[0], heading: THREE.MathUtils.degToRad(heading), pitch: THREE.MathUtils.degToRad(air[1]) }); return; }
     const [re, rn] = world.nearestRoad(e, n), [ce, cn] = world.collide(re, rn, 0.6);
     const towards = Math.hypot(e - ce, n - cn) > 12 ? Math.atan2(e - ce, n - cn) : THREE.MathUtils.degToRad(heading);
-    Object.assign(me, { e: ce, n: cn, heading: towards, pitch: me.fly ? -0.35 : 0, up: me.fly ? me.up : EYE });
+    Object.assign(me, { e: ce, n: cn, heading: towards, pitch: me.fly ? -0.35 : 0, up: me.fly ? Math.min(me.up, 60) : EYE });
   }); };
   const fromHash = (): Promise<void> | null => {
     const m = /c=([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+),([-\d.]+)/.exec(location.hash); if (!m) return null;
@@ -153,12 +156,12 @@ async function start() {
     const b = tile.buildings[i]; mark.geometry?.dispose(); mark.geometry = tile.solid(i); mark.position.copy(tile.group.position);
     const add = (tag: string, text: string, to: HTMLElement = panel) => { const el = document.createElement(tag); el.textContent = text; to.append(el); return el; };
     const x = add("button", "×"); x.className = "x"; x.setAttribute("aria-label", "Close"); x.onclick = () => select(null, -1);
-    add("h2", buildingName(b.n?.[1])); const dl = add("dl", "");
+    add("h2", b.k ?? buildingName(b.n?.[1])); const dl = add("dl", "");
     const row = (k: string, v: string) => { add("dt", k, dl); add("dd", v, dl); };
     if (b.s) row("Status", b.s);
-    row("Height", `about ${(b.r ?? b.h).toFixed(1)} m`); row("Roof", b.r === undefined ? "drawn flat" : "pitched, estimated");
-    row("Building no.", b.f ? "none yet" : b.n ? String(b.n[0]) : "not matched"); row("Quality", b.f ? "Plain volume from the zoning plan" : b.d ? "Simplified model, measured size" : b.s ? "Plain volume from approved plans" : b.t ? "Plain volume from measured heights" : "Generated volume");
-    add("p", b.t ?? "Type and number come from Kartverket's register. The outline is detected from images and the height is calculated. Nobody has checked this building yet.");
+    if (!b.m) row("Height", `about ${(b.r ?? b.h).toFixed(1)} m`), row("Roof", b.r === undefined ? "drawn flat" : "pitched, estimated");
+    if (!b.m) row("Building no.", b.f ? "none yet" : b.n ? String(b.n[0]) : "not matched"); row("Quality", b.q ?? (b.f ? "Plain volume from the zoning plan" : b.d ? "Simplified model, measured size" : b.s ? "Plain volume from approved plans" : b.t ? "Plain volume from measured heights" : b.l ? "Generated volume, colours from photos" : "Generated volume"));
+    add("p", b.t ?? "Type and number come from Kartverket's register. The outline is detected from images and the height is calculated. " + (b.l ? "The colours are simplified from drone photos, used with the photographer's permission." : "Nobody has checked this building yet."));
     const p = add("p", ""), a = add("a", `${region.name}'s buildings on GitHub`, p) as HTMLAnchorElement; if (region.repository.startsWith("https://github.com/")) a.href = region.repository;
   }
 
@@ -192,7 +195,7 @@ async function start() {
       const ahead = me.fly ? Math.min(140, me.up) : 60, q = 5; sun.target.position.set(Math.round((me.e + sin * ahead) / q) * q, g, -Math.round((me.n + cos * ahead) / q) * q);
       sun.position.copy(sun.target.position).addScaledVector(dir, 450);
     } else sun.position.copy(dir).multiplyScalar(100);
-    renderer.render(scene, camera);
+    ghost.visible = me.fly; renderer.render(scene, camera);
   });
 
   $("loading").remove(); canvas.focus();

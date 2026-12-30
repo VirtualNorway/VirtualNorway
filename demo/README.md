@@ -57,6 +57,12 @@ python tools/check_tiles.py ../../Oslo
 
 Add an entry to `changes.json` in the Oslo folder, then rebuild its tile. An entry can replace a wrong outline, clear a plot of trees, and add a building that is newer than the map data. Set `planned` to `true` for a building that does not exist yet: it is drawn in pale blue. Name a public source for every figure, and keep modern buildings as plain volumes.
 
+A planned road or tunnel goes in `routes`: a line, a width, and `dash` in metres for the parts underground. It is drawn in blue and shows faintly through buildings when you fly. Say in the notes what is decided and what is not.
+
+## Give a building its real colours
+
+Add it to `colours.json` in the Oslo folder, by its building number, with a link to the photo page. Choose a wall and a roof colour, and if you like a colour for the short ends and stripes for the rows of windows. Use only photos you may use, never copy the photo, and rebuild the tile.
+
 ## Describe a building with a recipe
 
 A recipe gives a building windows, balconies and entrances. It is a file in `recipes/` in the Oslo folder; [`setra-borettslag.json`](https://github.com/VirtualNorway/Oslo/blob/main/recipes/setra-borettslag.json) is the first. Change a number and rebuild the tile. [`recipes.py`](tools/recipes.py) turns the recipe into coloured boxes, and the viewer only draws boxes. The recipe replaces the detected outline that holds the middle of the building.

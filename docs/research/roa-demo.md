@@ -101,7 +101,7 @@ Tested 2026-12-30 with Setra borettslag, Hovseterveien 64, 66, 68, 82 and 84: 27
 | Floor height 2.65 m | The value that gives the same ground floor height, 2.9–3.0 m, in all five blocks | **[A]** |
 | Window and railing sizes | [Setra borettslag](https://setrabrl.no/projects/facade/windows/) | Stated for the common types, others estimated |
 | Number and order of windows, colours, materials | Photos on the cooperative's website, used with the photographer's permission as reference. None is copied into the model | Positions within about 0.5 m **[A]** |
-| East side and north end of number 84 | No photo | Guessed windows, blank end |
+| East side and north end of number 84 | A [drone photo](#colours-from-drone-photos-and-røa-x) shows part of the east side; none shows the north end | Some windows guessed, blank end |
 | North half of the east side of number 68 | Partly visible | Assumed to follow the south half |
 
 | Check **[M]** | Result |
@@ -113,6 +113,39 @@ Tested 2026-12-30 with Setra borettslag, Hovseterveien 64, 66, 68, 82 and 84: 27
 The old outline had joined number 68 with the shop beside it, so number 68 carried the shop's building number. Both are now separate and have their own numbers.
 
 **Rights.** The photographer's permission covers the photos, not the building design. [One popular article](https://www.erlik.no/pa-hovseter-vant-idealismen-over-bilismen/) says Rinnan og Tveten designed the Hovseter area; it does not name these blocks. Enerhaugen Arkitektkontor worked on [the new facades](https://setrabrl.no/projects/facade/). We read the blocks as ordinary functional buildings: a yellow case in the [copyright policy](../legal/copyright.md#6-conservative-policy-proposed-needs-owner-approval), which allows a simplified model after human review. That policy is itself only Proposed. The owner approved publishing the model on 2026-12-30. The architects have not been asked.
+
+## Colours from drone photos, and Røa X
+
+Tested 2026-12-30 with about 25 drone photos from [setrabrl.no](https://setrabrl.no/), used with the photographer's permission as reference. None is copied into the map.
+
+| What | Result |
+|---|---|
+| Buildings with real colours **[M]** | 63 detected buildings from the photos, listed in `colours.json` in the Oslo repository. Matched by register number, two of them by position |
+| Stripes for windows and balconies | Colour and rhythm by eye, floor heights estimated **[A]**. They do not show the number of windows |
+| Number 84 in Setra borettslag | Two tall windows added at the south end, and several guessed windows on the east side confirmed. The north end is still blank |
+| New building at Hovseter school | The old outline was only a strip. Replaced by the whole shape from Kartverket's surface model |
+| Drawing time **[M]** | 3.3 ms a frame with 30 tiles loaded, the same as the version before (the two windows differed in size) |
+| Walking into the walls of Røa X and the school building **[M]** | 195 tries, 0 got inside |
+
+**Røa X** has four apartment blocks, [finished in June 2026](https://www.bygg.no/files/2026/06/29/R%C3%B8a%20X.pdf). They were missing because the building outlines are older than the blocks. Kartverket's surface model already shows them, so outlines and roof heights are measured there **[M]**. The parts cover 88% of the measured area that is more than 6 m high on the plot. Expected error is about 1 m sideways **[A]**. The wall colour follows the article's description, light brick. The seller's drawings and illustrations were not used, so there are no facades. The old house that was moved back to the plot is missing, because it is not in the height data.
+
+**Rights.** Colours and stripes on ordinary blocks and schools are a yellow case in the [copyright policy](../legal/copyright.md#6-conservative-policy-proposed-needs-owner-approval): a simplified look that needs human review before it is published. The owner approved publishing it on 2026-12-30. The architects have not been asked.
+
+## A planned tunnel
+
+Tested 2026-12-30 with the road tunnel planned under Røa. **The route is not decided.** The municipality proposed a [planning programme](https://www.oslo.kommune.no/slik-bygger-vi-oslo/forprosjekt-roatunnel/) on 13 November 2026 with seven alternatives, A to G, one of them without a tunnel. Comments are open until 4 January 2027.
+
+| Shown | Source | Certainty |
+|---|---|---|
+| Alternatives A (from Røatoppen, about 840 m) and B (from Ekraveien, about 590 m) | The two with the eastern opening the city government prefers, north of Sørkedalsveien | Stated in the programme |
+| Openings and the new road beside them | The municipality's drawings from 24–25 November 2026, placed with 56 of Kartverket's address points | **[M]** average error 0.2–0.8 m |
+| Line between the openings | A small overview map | **[A]** 5–10 m sideways |
+| Length of the drawn lines | 795 m and 575 m, against about 840 m and 590 m in the programme | **[M]** |
+
+- **Not shown:** depth, slopes, roundabouts, changes to other roads, buildings that may have to go, and alternatives C to G.
+- **Markers:** the pale blue boxes only mark the openings. They are not a design.
+- **Copyright:** we read the programme and its drawings as proposals published by a public authority, without protection under [section 14 of the Copyright Act](https://lovdata.no/dokument/NL/lov/2018-06-15-40/) **[A]**. The background map in the drawings credits OpenStreetMap and others. Only the tunnel and the new road were traced, never the background.
+- **To do:** update the lines when the city chooses a route. A draft zoning plan is expected in spring 2028.
 
 ## What it suggests
 

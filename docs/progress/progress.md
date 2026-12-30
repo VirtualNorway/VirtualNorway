@@ -17,4 +17,5 @@
 | New Røa senter | Plain volume from public planning decisions, and the existing centre in ten parts, published 2026-12-30. [Method](../research/roa-demo.md#a-building-newer-than-the-map-data) |
 | Huseby Park (planned) | Twelve plain volumes from the adopted zoning plan, published 2026-12-30. [Method](../research/roa-demo.md#a-planned-project) |
 | Setra borettslag | Five apartment blocks with simplified facades, published 2026-12-30 after the owner's approval. [Method](../research/roa-demo.md#a-simplified-model-from-a-recipe) |
+| Røa X, colours from drone photos, Røa tunnel (planned) | Published 2026-12-30 after the owner's approval. [Colours and Røa X](../research/roa-demo.md#colours-from-drone-photos-and-røa-x), [tunnel](../research/roa-demo.md#a-planned-tunnel) |
 | Experiments POC 01–15 | None completed. The Røa demo gives early evidence for 01, 04 and 05 |
